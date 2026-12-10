@@ -1,0 +1,412 @@
+[
+  {
+    "feature_id": "GT003",
+    "legacy_name": "Entertainment Industry",
+    "candidates": [
+      {
+        "id": "612",
+        "title": "Entertainment Industry"
+      },
+      {
+        "id": "612",
+        "title": "Entertainment Industry"
+      }
+    ],
+    "selected": "612"
+  },
+  {
+    "feature_id": "GT009",
+    "legacy_name": "Programming",
+    "candidates": [
+      {
+        "id": "31",
+        "title": "Programming"
+      },
+      {
+        "id": "31",
+        "title": "Programming"
+      }
+    ],
+    "selected": "31"
+  },
+  {
+    "feature_id": "GT020",
+    "legacy_name": "College Financing",
+    "candidates": [
+      {
+        "id": "813",
+        "title": "College Financing"
+      },
+      {
+        "id": "813",
+        "title": "College Financing"
+      }
+    ],
+    "selected": "813"
+  },
+  {
+    "feature_id": "GT027",
+    "legacy_name": "Advertising & Marketing",
+    "candidates": [
+      {
+        "id": "25",
+        "title": "Advertising & Marketing"
+      },
+      {
+        "id": "25",
+        "title": "Advertising & Marketing"
+      }
+    ],
+    "selected": "25"
+  },
+  {
+    "feature_id": "GT030",
+    "legacy_name": "Veterinarians",
+    "candidates": [
+      {
+        "id": "380",
+        "title": "Veterinarians"
+      },
+      {
+        "id": "380",
+        "title": "Veterinarians"
+      }
+    ],
+    "selected": "380"
+  },
+  {
+    "feature_id": "GT037",
+    "legacy_name": "Grocery & Food Retailers",
+    "candidates": [
+      {
+        "id": "121",
+        "title": "Grocery & Food Retailers"
+      },
+      {
+        "id": "121",
+        "title": "Grocery & Food Retailers"
+      }
+    ],
+    "selected": "121"
+  },
+  {
+    "feature_id": "GT057",
+    "legacy_name": "Consumer Electronics",
+    "candidates": [
+      {
+        "id": "78",
+        "title": "Consumer Electronics"
+      },
+      {
+        "id": "78",
+        "title": "Consumer Electronics"
+      }
+    ],
+    "selected": "78"
+  },
+  {
+    "feature_id": "GT061",
+    "legacy_name": "Unwanted Body & Facial Hair Remova",
+    "candidates": [
+      {
+        "id": "144",
+        "title": "Unwanted Body & Facial Hair Removal"
+      }
+    ],
+    "selected": "144"
+  },
+  {
+    "feature_id": "GT063",
+    "legacy_name": "Boats & Watercraft",
+    "candidates": [
+      {
+        "id": "1140",
+        "title": "Boats & Watercraft"
+      },
+      {
+        "id": "1140",
+        "title": "Boats & Watercraft"
+      }
+    ],
+    "selected": "1140"
+  },
+  {
+    "feature_id": "GT073",
+    "legacy_name": "Construction Consulting & Contract",
+    "candidates": [
+      {
+        "id": "652",
+        "title": "Construction Consulting & Contracting"
+      }
+    ],
+    "selected": "652"
+  },
+  {
+    "feature_id": "GT080",
+    "legacy_name": "Developer Jobs",
+    "candidates": [
+      {
+        "id": "802",
+        "title": "Developer Jobs"
+      },
+      {
+        "id": "802",
+        "title": "Developer Jobs"
+      },
+      {
+        "id": "802",
+        "title": "Developer Jobs"
+      }
+    ],
+    "selected": "802"
+  },
+  {
+    "feature_id": "GT082",
+    "legacy_name": "Gifts & Special Event Items",
+    "candidates": [
+      {
+        "id": "70",
+        "title": "Gifts & Special Event Items"
+      },
+      {
+        "id": "70",
+        "title": "Gifts & Special Event Items"
+      }
+    ],
+    "selected": "70"
+  },
+  {
+    "feature_id": "GT087",
+    "legacy_name": "Birthday",
+    "candidates": [
+      {
+        "id": "/m/01kcnl",
+        "title": "Birthday"
+      }
+    ],
+    "selected": "/m/01kcnl"
+  },
+  {
+    "feature_id": "GT093",
+    "legacy_name": "A World Without Work: Technology, Automation, and How We Should Respond",
+    "candidates": [
+      {
+        "id": "/g/11fl1rz2wz",
+        "title": "A World Without Work: Technology, Automation, and How We Should Respond"
+      }
+    ],
+    "selected": "/g/11fl1rz2wz"
+  },
+  {
+    "feature_id": "GT098",
+    "legacy_name": "Investment",
+    "candidates": [],
+    "selected": ""
+  },
+  {
+    "feature_id": "GT099",
+    "legacy_name": "investment",
+    "candidates": [],
+    "selected": ""
+  },
+  {
+    "feature_id": "GT106",
+    "legacy_name": "Natural rate of unemployment",
+    "candidates": [
+      {
+        "id": "/m/02p2c9s",
+        "title": "Natural rate of unemployment"
+      }
+    ],
+    "selected": "/m/02p2c9s"
+  },
+  {
+    "feature_id": "GT108",
+    "legacy_name": "Financial crisis of 2007–2008",
+    "candidates": [],
+    "selected": ""
+  },
+  {
+    "feature_id": "GT113",
+    "legacy_name": "Office Space",
+    "candidates": [],
+    "selected": ""
+  },
+  {
+    "feature_id": "GT114",
+    "legacy_name": "Job Search",
+    "candidates": [],
+    "selected": ""
+  },
+  {
+    "feature_id": "GT115",
+    "legacy_name": "Job",
+    "candidates": [],
+    "selected": ""
+  },
+  {
+    "feature_id": "GT117",
+    "legacy_name": "United States housing bubble",
+    "candidates": [],
+    "selected": ""
+  },
+  {
+    "feature_id": "GT119",
+    "legacy_name": "Capital Returns: Investing Through the Capital Cycle: A Money Manager’s Reports 2002-15",
+    "candidates": [],
+    "selected": ""
+  },
+  {
+    "feature_id": "GT120",
+    "legacy_name": "The Poor Had No Lawyers: Who Owns Scotland and How They Got it",
+    "candidates": [],
+    "selected": ""
+  },
+  {
+    "feature_id": "GT122",
+    "legacy_name": "Case–Shiller index",
+    "candidates": [
+      {
+        "id": "/m/03gsy96",
+        "title": "Case-Shiller index"
+      }
+    ],
+    "selected": "/m/03gsy96"
+  },
+  {
+    "feature_id": "GT127",
+    "legacy_name": "Crisis 1",
+    "candidates": [],
+    "selected": ""
+  },
+  {
+    "feature_id": "GT128",
+    "legacy_name": "Crisis 2",
+    "candidates": [],
+    "selected": ""
+  },
+  {
+    "feature_id": "GT131",
+    "legacy_name": "loan",
+    "candidates": [
+      {
+        "id": "/m/01dnzs",
+        "title": "Loan"
+      }
+    ],
+    "selected": ""
+  },
+  {
+    "feature_id": "GT133",
+    "legacy_name": "Interest",
+    "candidates": [],
+    "selected": ""
+  },
+  {
+    "feature_id": "GT137",
+    "legacy_name": "Affordable Housing 2",
+    "candidates": [],
+    "selected": ""
+  },
+  {
+    "feature_id": "GT138",
+    "legacy_name": "Affordable Housing 1",
+    "candidates": [],
+    "selected": ""
+  },
+  {
+    "feature_id": "GT140",
+    "legacy_name": "Gingival recession",
+    "candidates": [
+      {
+        "id": "/m/0dr8s9",
+        "title": "Gingival recession"
+      }
+    ],
+    "selected": "/m/0dr8s9"
+  },
+  {
+    "feature_id": "GT144",
+    "legacy_name": "Force",
+    "candidates": [],
+    "selected": ""
+  },
+  {
+    "feature_id": "GT145",
+    "legacy_name": "Strength training",
+    "candidates": [
+      {
+        "id": "/m/04lbbc",
+        "title": "Strength training"
+      }
+    ],
+    "selected": "/m/04lbbc"
+  },
+  {
+    "feature_id": "GT146",
+    "legacy_name": "Bankruptcy.1",
+    "candidates": [],
+    "selected": ""
+  },
+  {
+    "feature_id": "GT147",
+    "legacy_name": "Online banking",
+    "candidates": [
+      {
+        "id": "/m/0352k1",
+        "title": "Online banking"
+      }
+    ],
+    "selected": "/m/0352k1"
+  },
+  {
+    "feature_id": "GT148",
+    "legacy_name": "Personal bankruptcy",
+    "candidates": [
+      {
+        "id": "/m/01vjsq",
+        "title": "Personal bankruptcy"
+      }
+    ],
+    "selected": "/m/01vjsq"
+  },
+  {
+    "feature_id": "GT149",
+    "legacy_name": "Chapter 7, Title 11, United States Code",
+    "candidates": [
+      {
+        "id": "/m/0h1dr",
+        "title": "Chapter 7, Title 11, United States Code"
+      }
+    ],
+    "selected": "/m/0h1dr"
+  },
+  {
+    "feature_id": "GT150",
+    "legacy_name": "Bankruptcy proceedings",
+    "candidates": [
+      {
+        "id": "/g/1229dkk4",
+        "title": "bankruptcy proceedings"
+      }
+    ],
+    "selected": "/g/1229dkk4"
+  },
+  {
+    "feature_id": "GT151",
+    "legacy_name": "Export",
+    "candidates": [],
+    "selected": ""
+  },
+  {
+    "feature_id": "GT157",
+    "legacy_name": "Mergers, Acquisitions, and Other Restructuring Activities: An Integrated Approach to Process, Tools, Cases, and Solutions",
+    "candidates": [
+      {
+        "id": "/g/1ydw76zpn",
+        "title": "Mergers, Acquisitions, and Other Restructuring Activities: An Integrated Approach to Process, Tools, Cases, and Solutions"
+      }
+    ],
+    "selected": "/g/1ydw76zpn"
+  }
+]
