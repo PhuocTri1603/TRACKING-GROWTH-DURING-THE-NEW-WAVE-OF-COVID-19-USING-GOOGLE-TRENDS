@@ -13,7 +13,9 @@ def save():
 def load(path, freq):
     d=pd.read_csv(path)
     dates=pd.to_datetime(d.date,format="%Y-%m-%d" if freq=="Q" else "%d/%m/%Y",errors="coerce")
-    # Explicit fallback for ISO dates in nonquarterly files.
+    # The training labels are calendar quarters (e.g. 2021Q1), not ISO dates.
+    quarter_dates=pd.to_datetime(pd.PeriodIndex(d.date.astype(str),freq="Q").to_timestamp(how="end").normalize(),errors="coerce") if path=="train1.csv" else None
+    if quarter_dates is not None: dates=dates.fillna(pd.Series(quarter_dates,index=d.index))
     dates=dates.fillna(pd.to_datetime(d.date,format="%Y-%m-%d",errors="coerce"))
     report["files"][path]={"sha256":hashlib.sha256(Path(path).read_bytes()).hexdigest(),"shape":list(d.shape),"countries":sorted(d.countries.dropna().unique()),"start":str(dates.min()),"end":str(dates.max()),"invalid_dates":int(dates.isna().sum()),"duplicate_keys":int(d.assign(date=dates).duplicated(["date","countries"]).sum()),"missing_cells":int(d.isna().sum().sum()),"missing_rows":int(d.isna().any(axis=1).sum())}
     save()
