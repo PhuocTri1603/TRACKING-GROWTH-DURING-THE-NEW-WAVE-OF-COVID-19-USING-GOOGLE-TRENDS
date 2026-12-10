@@ -1,0 +1,30 @@
+name: Nowcasting ADB GDP
+on:
+  workflow_dispatch:
+  push:
+    branches: [nowcasting/data-pipeline]
+    paths:
+      - '.github/workflows/nowcasting-adb-gdp.yml'
+      - 'nowcasting/pipeline/collect_gdp_adb.py'
+      - 'nowcasting/data/raw/adb/**'
+jobs:
+  adb:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r nowcasting/requirements.txt
+      - run: |
+          if [ -f nowcasting/data/raw/adb/gdp_yoy.csv ]; then
+            python nowcasting/pipeline/collect_gdp_adb.py --aric-csv nowcasting/data/raw/adb/gdp_yoy.csv
+          else
+            python nowcasting/pipeline/collect_gdp_adb.py
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: adb-gdp
+          path: nowcasting/output/adb_gdp/
