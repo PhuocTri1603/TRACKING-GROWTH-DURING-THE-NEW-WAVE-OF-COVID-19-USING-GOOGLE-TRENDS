@@ -1,4 +1,4 @@
-name: Nowcasting collection 1.2.1
+name: Nowcasting collection 1.2.2
 on:
   workflow_dispatch:
   push:
@@ -26,11 +26,12 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: nowcasting-vn-collection
-          run-id: 48512311538
+          run-id: 48514073233
           github-token: ${{ github.token }}
           path: nowcasting/output
         continue-on-error: true
       - run: python nowcasting/pipeline/resolve_features.py
+      - run: python nowcasting/pipeline/reconcile_features.py
       - run: python nowcasting/pipeline/collect_batch.py --geo VN --limit 161 --allow-candidates
       - run: python nowcasting/pipeline/collect_batch.py --geo VN --limit 161 --frequency weekly --allow-candidates
         if: ${{ !cancelled() }}
