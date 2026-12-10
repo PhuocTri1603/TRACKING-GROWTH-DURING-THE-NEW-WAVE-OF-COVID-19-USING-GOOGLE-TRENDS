@@ -1,0 +1,38 @@
+name: Nowcasting collection 1.2
+on:
+  workflow_dispatch:
+  push:
+    branches: [nowcasting/data-pipeline]
+    paths: ['.github/workflows/nowcasting-collection.yml']
+jobs:
+  trends:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r nowcasting/requirements.txt
+      - run: python nowcasting/pipeline/resolve_features.py
+      - run: python nowcasting/pipeline/collect_batch.py --geo VN --limit 10 --allow-candidates
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nowcasting-vn-collection
+          path: nowcasting/output/
+  gdp:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r nowcasting/requirements.txt
+      - run: python nowcasting/pipeline/collect_gdp_oecd.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nowcasting-gdp-collection
+          path: nowcasting/output/
