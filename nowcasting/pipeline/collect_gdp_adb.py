@@ -48,59 +48,52 @@ def main():
         import csv
         from io import StringIO
         codes = dict(zip("AM AU AZ BN CN GE HK ID IN JP KG KR KZ LK MN MY NZ PH SG TH TW VN".split(), [5,6,8,19,26,47,27,59,58,65,73,72,67,127,88,83,96,108,121,139,135,160]))
-        session = requests.Session()
-        session.headers.update({"User-Agent":"GDP Nowcasting Observatory research collector","Referer":ARIC})
-        session.get(ARIC, timeout=60).raise_for_status()
+        import time
+        names = dict(zip(codes, ["Armenia","Australia","Azerbaijan","Brunei Darussalam","People's Republic of China","Georgia","Hong Kong, China","Indonesia","India","Japan","Kyrgyz Republic","Republic of Korea","Kazakhstan","Sri Lanka","Mongolia","Malaysia","New Zealand","Philippines","Singapore","Thailand","Taipei,China","Viet Nam"]))
+        def parse(body, geo):
+            rows=list(csv.reader(StringIO(body)))
+            meta={r[0].strip():r[1].strip() for r in rows if len(r)==2 and r[0].endswith(":")}
+            clean=lambda x: re.sub(r"[^a-z]", "", x.lower())
+            if clean(meta.get("Country:","")) != clean(names[geo]):
+                raise ValueError("Unexpected country: "+str(meta.get("Country:")))
+            if meta.get("Indicator:")!="GDP Growth (y-o-y, %)" or meta.get("Unit:")!="Percent":
+                raise ValueError("Unexpected indicator or unit")
+            found=[]
+            for row in rows:
+                if len(row)!=2: continue
+                m=re.fullmatch(r"(\d{4})-(01|04|07|10)",row[0].strip())
+                if not m or not row[1].strip(): continue
+                value=pd.to_numeric(row[1].strip(),errors="raise")
+                found.append({"countries":geo,"quarter":m[1]+"-Q"+str((int(m[2])-1)//3+1),"growth":value})
+            d=normalize(pd.DataFrame(found))
+            return d,meta
         endpoint = "https://aric.adb.org/database/economic-financial-indicators-result"
         raw = out / "raw"
         raw.mkdir(exist_ok=True)
         records = []
-        for geo, cid in codes.items():
-            params = [("mode","csv"),("cty[]",str(cid)),("frq[]","4"),("ind[]","548"),("prec","full"),("fm","01"),("fy","2005"),("tm","10"),("ty",str(datetime.now().year))]
-            try:
-                response = session.post(endpoint,data=params,timeout=90)
-                (raw/(geo+".response")).write_bytes(response.content)
-                response.raise_for_status()
-                body = response.content.decode("utf-8-sig",errors="replace")
-                if "<html" in body.lower() or "<!doctype" in body.lower():
-                    raise ValueError("HTML returned instead of CSV")
-                rows = list(csv.reader(StringIO(body)))
-                # Accept only a table explicitly labelled GDP Growth YoY, with
-                # quarter labels on one axis. Preserve unknown layouts for review.
-                import re
-                def quarter(v):
-                    v=v.strip()
-                    m=re.fullmatch(r"(\\d{4})[ -]?Q([1-4])",v,re.I)
-                    if m: return m[1]+"-Q"+m[2]
-                    m=re.fullmatch(r"Q([1-4])[ -]?(\\d{4})",v,re.I)
-                    if m: return m[2]+"-Q"+m[1]
-                label=lambda v: "gdp growth" in v.lower() and ("y-o-y" in v.lower() or "yoy" in v.lower())
-                found=[]
-                for j,row in enumerate(rows):
-                    qcols={k:quarter(v) for k,v in enumerate(row) if quarter(v)}
-                    if qcols:
-                        for line in rows[j+1:]:
-                            if any(label(v) for v in line):
-                                for k,q in qcols.items():
-                                    if k<len(line):
-                                        val=pd.to_numeric(line[k].strip().replace(",",""),errors="coerce")
-                                        if pd.notna(val): found.append({"countries":geo,"quarter":q,"growth":val})
-                    gcols=[k for k,v in enumerate(row) if label(v)]
-                    if len(gcols)==1:
-                        k=gcols[0]
-                        for line in rows[j+1:]:
-                            qs=[quarter(v) for v in line if quarter(v)]
-                            if len(qs)==1 and k<len(line):
-                                val=pd.to_numeric(line[k].strip().replace(",",""),errors="coerce")
-                                if pd.notna(val): found.append({"countries":geo,"quarter":qs[0],"growth":val})
-                if not found: raise ValueError("Unrecognized GDP CSV layout; inspect raw response")
-                d=normalize(pd.DataFrame(found).drop_duplicates())
-                records.append(d)
-                status[geo]={"status":"collected","rows":len(d),"latest":str(d.date.max()),"http":response.status_code}
-            except Exception as exc:
-                status[geo]={"status":"failed","error":str(exc)}
-            import time
-            time.sleep(2)
+        for geo,cid in codes.items():
+            file=raw/(geo+".response")
+            errors=[]
+            for attempt in range(4):
+                try:
+                    cached=attempt==0 and file.exists()
+                    if not cached:
+                        with requests.Session() as session:
+                            session.headers.update({"User-Agent":"GDP Nowcasting Observatory research collector","Referer":ARIC})
+                            session.get(ARIC,timeout=30).raise_for_status()
+                            params=[("mode","csv"),("cty[]",str(cid)),("frq[]","4"),("ind[]","548"),("prec","full"),("fm","01"),("fy","2005"),("tm","10"),("ty",str(datetime.now().year))]
+                            response=session.post(endpoint,data=params,timeout=45)
+                            response.raise_for_status()
+                            file.write_bytes(response.content)
+                    d,meta=parse(file.read_text(encoding="utf-8-sig"),geo)
+                    records.append(d)
+                    status[geo]={"status":"collected","rows":len(d),"latest":str(d.date.max()),"cached":cached,"metadata":meta}
+                    break
+                except Exception as exc:
+                    errors.append(str(exc))
+                    status[geo]={"status":"failed","errors":errors}
+                    if attempt<3: time.sleep(5*(attempt+1))
+            time.sleep(1)
         if records:
             d=pd.concat(records,ignore_index=True)
             d.to_csv(out/"gdp_quarterly.csv",index=False)
