@@ -1,33 +1,27 @@
-import requests
-from pathlib import Path
+import requests,json
 import pandas as pd
+from pathlib import Path
 from io import StringIO
-import json
 out=Path("nowcasting/output/gdp");out.mkdir(parents=True,exist_ok=True)
-# OECD quarterly national accounts: retrieve data with labels and preserve original units.
-url="https://sdmx.oecd.org/public/rest/v1/data/OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA,1.0/"
 status={}
-for geo in ["AUS","JPN","KOR","NZL","VNM"]:
+base="https://sdmx.oecd.org/public/rest/v1/data/OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA_EXPENDITURE_GROWTH_OECD,1.1/"
+try:
+    r=requests.get(base+"Q..AUS+JPN+KOR+NZL.S1..B1GQ......G1.",params={"startPeriod":"2019-Q1","format":"csvfile"},timeout=90)
+    r.raise_for_status()
+    d=pd.read_csv(StringIO(r.text))
+    if d.empty or "OBS_VALUE" not in d: raise ValueError("No observations")
+    d.to_csv(out/"oecd_qoq_raw.csv",index=False)
+    status["OECD"]={"status":"raw_qoq_requires_review","rows":len(d),"url":r.url}
+except Exception as e: status["OECD"]={"status":"failed","error":str(e)}
+# Discover actual quarterly GDP series rather than guess identifiers.
+for geo in ["VN","AU","JP","KR","NZ"]:
     try:
-        r=requests.get(url+geo+".Q.......",params={"startPeriod":"2019-Q1"},headers={"Accept":"application/vnd.sdmx.data+csv;version=2.0.0"},timeout=90)
+        r=requests.get("https://api.db.nomics.world/v22/series/IMF/IFS",params={"q":geo+" GDP","limit":100,"observations":0},timeout=60)
         r.raise_for_status()
-        d=pd.read_csv(StringIO(r.text))
-        if "OBS_VALUE" not in d or d.empty: raise ValueError("No observations")
-        d.to_csv(out/(geo+"_qna_raw.csv"),index=False)
-        status[geo]={"rows":len(d),"status":"raw_unfiltered"}
+        docs=r.json().get("series",{}).get("docs",[])
+        (out/(geo+"_imf_candidates.json")).write_text(json.dumps(docs,indent=2))
+        status[geo]={"status":"metadata_only","candidates":len(docs)}
     except Exception as e: status[geo]={"status":"failed","error":str(e)}
-    (out/"oecd_status.json").write_text(json.dumps(status,indent=2))
-for geo in ["AUS","JPN","KOR","NZL"]:
-    if status[geo]["status"]=="raw_unfiltered": continue
-    try:
-        sid="NAEXKP01"+geo+"Q659S"
-        resp=requests.get("https://fred.stlouisfed.org/graph/fredgraph.csv",params={"id":sid,"cosd":"2019-01-01"},timeout=60)
-        resp.raise_for_status()
-        d=pd.read_csv(StringIO(resp.text))
-        if sid not in d or pd.to_numeric(d[sid],errors="coerce").notna().sum()==0: raise ValueError("No numeric observations")
-        d.to_csv(out/(geo+"_fred_raw.csv"),index=False)
-        status[geo]={"status":"raw_unfiltered","source":"FRED","series":sid,"rows":len(d),"note":"Verify series definition before integration"}
-    except Exception as e: status[geo]["fallback_error"]=str(e)
 (out/"oecd_status.json").write_text(json.dumps(status,indent=2))
 print(status)
-if not any(x["status"]=="raw_unfiltered" for x in status.values()): raise SystemExit(1)
+if status["OECD"]["status"]=="failed": raise SystemExit(1)
