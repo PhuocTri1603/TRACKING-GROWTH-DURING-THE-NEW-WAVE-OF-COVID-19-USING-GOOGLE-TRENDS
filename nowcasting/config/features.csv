@@ -1,0 +1,162 @@
+feature_id,legacy_name,query_type,query_id,status
+GT001,"Events & Listings",,,unverified
+GT002,"Business Services",,,unverified
+GT003,"Entertainment Industry",,,unverified
+GT004,"Performing Arts",,,unverified
+GT005,"Recruitment & Staffing",,,unverified
+GT006,"Internet & Telecom",,,unverified
+GT007,"Autos & Vehicles",,,unverified
+GT008,"Office Supplies",,,unverified
+GT009,"Programming",,,unverified
+GT010,"Vehicle Brands",,,unverified
+GT011,"Bankruptcy",,,unverified
+GT012,"Finance",,,unverified
+GT013,"Vehicle Licensing & Registration",,,unverified
+GT014,"Credit & Lending",,,unverified
+GT015,"Insurance",,,unverified
+GT016,"Health Insurance",,,unverified
+GT017,"Commercial Lending",,,unverified
+GT018,"Real Estate",,,unverified
+GT019,"Food & Drink",,,unverified
+GT020,"College Financing",,,unverified
+GT021,"Legal Services",,,unverified
+GT022,"Restaurants",,,unverified
+GT023,"Home Financing",,,unverified
+GT024,"Architecture",,,unverified
+GT025,"Doctors' Offices",,,unverified
+GT026,"Auto Financing",,,unverified
+GT027,"Advertising & Marketing",,,unverified
+GT028,"Hospitals & Treatment Centers",,,unverified
+GT029,"Agriculture & Forestry",,,unverified
+GT030,"Veterinarians",,,unverified
+GT031,"Emergency Services",,,unverified
+GT032,"Forestry",,,unverified
+GT033,"Mental Health",,,unverified
+GT034,"Aquaculture",,,unverified
+GT035,"Travel Agencies & Services",,,unverified
+GT036,"Home & Garden",,,unverified
+GT037,"Grocery & Food Retailers",,,unverified
+GT038,"Fire & Security Services",,,unverified
+GT039,"Tobacco Products",,,unverified
+GT040,"Government",,,unverified
+GT041,"Real Estate Agencies",,,unverified
+GT042,"Footwear",,,unverified
+GT043,"Education",,,unverified
+GT044,"Shopping",,,unverified
+GT045,"Medical Facilities & Services",,,unverified
+GT046,"Travel",,,unverified
+GT047,"Printing & Publishing",,,unverified
+GT048,"Social Services",,,unverified
+GT049,"Hotels & Accommodations",,,unverified
+GT050,"Fuel Economy & Gas Prices",,,unverified
+GT051,"Computers & Electronics",,,unverified
+GT052,"Chemicals Industry",,,unverified
+GT053,"Sports",,,unverified
+GT054,"Apparel",,,unverified
+GT055,"Pharmacy",,,unverified
+GT056,"Professional & Trade Associations",,,unverified
+GT057,"Consumer Electronics",,,unverified
+GT058,"Computer Hardware",,,unverified
+GT059,"Luxury Goods",,,unverified
+GT060,"Industrial Materials & Equipment",,,unverified
+GT061,"Unwanted Body & Facial Hair Remova",,,unverified
+GT062,"Agricultural Equipment",,,unverified
+GT063,"Boats & Watercraft",,,unverified
+GT064,"Alcoholic Beverages",,,unverified
+GT065,"Construction & Maintenance",,,unverified
+GT066,"Retail Trade",,,unverified
+GT067,"Building Materials & Supplies",,,unverified
+GT068,"Pharmaceuticals & Biotech",,,unverified
+GT069,"Freight & Trucking",,,unverified
+GT070,"Civil Engineering",,,unverified
+GT071,"Transportation & Logistics",,,unverified
+GT072,"Maritime Transport",,,unverified
+GT073,"Construction Consulting & Contract",,,unverified
+GT074,"Distribution & Logistics",,,unverified
+GT075,"Aviation",,,unverified
+GT076,"Home Improvement",,,unverified
+GT077,"Jobs",,,unverified
+GT078,"Import & Export",,,unverified
+GT079,"Entertainment Media",,,unverified
+GT080,"Developer Jobs",,,unverified
+GT081,"Rail Transport",,,unverified
+GT082,"Gifts & Special Event Items",,,unverified
+GT083,"Food Production",,,unverified
+GT084,"Mail & Package Delivery",,,unverified
+GT085,"Home Appliances",,,unverified
+GT086,"Home Furnishings",,,unverified
+GT087,"Birthday",,,unverified
+GT088,"Birthday card",,,unverified
+GT089,"Employment agency",,,unverified
+GT090,"Unemployment benefits",,,unverified
+GT091,"Unemployment benefits in Texas",,,unverified
+GT092,"Unemployment benefits in France",,,unverified
+GT093,"A World Without Work: Technology, Automation, and How We Should Respond",,,unverified
+GT094,"Recruitment",,,unverified
+GT095,"Military recruitment",,,unverified
+GT096,"Recruitment advertising",,,unverified
+GT097,"Civil service entrance examination",,,unverified
+GT098,"Investment",,,unverified
+GT099,"investment",,,unverified
+GT100,"Return on investment",,,unverified
+GT101,"Investment fund",,,unverified
+GT102,"Job interview",,,unverified
+GT103,"economic crisis",,,unverified
+GT104,"Unemployment",,,unverified
+GT105,"Unemployment insurance in Japan",,,unverified
+GT106,"Natural rate of unemployment",,,unverified
+GT107,"Financial crisis",,,unverified
+GT108,"Financial crisis of 2007–2008",,,unverified
+GT109,"1997 Asian financial crisis",,,unverified
+GT110,"Government debt",,,unverified
+GT111,"National debt of the United States",,,unverified
+GT112,"Bureau of the Fiscal Service",,,unverified
+GT113,"Office Space",,,unverified
+GT114,"Job Search",,,unverified
+GT115,"Job",,,unverified
+GT116,"Temporary Solutions",,,unverified
+GT117,"United States housing bubble",,,unverified
+GT118,"Housing in Israel",,,unverified
+GT119,"Capital Returns: Investing Through the Capital Cycle: A Money Manager’s Reports 2002-15",,,unverified
+GT120,"The Poor Had No Lawyers: Who Owns Scotland and How They Got it",,,unverified
+GT121,"House price index",,,unverified
+GT122,"Case–Shiller index",,,unverified
+GT123,"Mortgage loan",,,unverified
+GT124,"Mortgage law",,,unverified
+GT125,"Mortgage calculator",,,unverified
+GT126,"Fixed-rate mortgage",,,unverified
+GT127,"Crisis 1",,,unverified
+GT128,"Crisis 2",,,unverified
+GT129,"Crisis hotline",,,unverified
+GT130,"Loan",,,unverified
+GT131,"loan",,,unverified
+GT132,"Loanword",,,unverified
+GT133,"Interest",,,unverified
+GT134,"Interest rate",,,unverified
+GT135,"Student loan",,,unverified
+GT136,"Student Loan Fund",,,unverified
+GT137,"Affordable Housing 2",,,unverified
+GT138,"Affordable Housing 1",,,unverified
+GT139,"Recession",,,unverified
+GT140,"Gingival recession",,,unverified
+GT141,"Coronavirus recession",,,unverified
+GT142,"Global recession",,,unverified
+GT143,"Stock market crash",,,unverified
+GT144,"Force",,,unverified
+GT145,"Strength training",,,unverified
+GT146,"Bankruptcy.1",,,unverified
+GT147,"Online banking",,,unverified
+GT148,"Personal bankruptcy",,,unverified
+GT149,"Chapter 7, Title 11, United States Code",,,unverified
+GT150,"Bankruptcy proceedings",,,unverified
+GT151,"Export",,,unverified
+GT152,"commercial building",,,unverified
+GT153,"Baggage",,,unverified
+GT154,"Hand luggage",,,unverified
+GT155,"Bag tag",,,unverified
+GT156,"Luggage carrier",,,unverified
+GT157,"Mergers, Acquisitions, and Other Restructuring Activities: An Integrated Approach to Process, Tools, Cases, and Solutions",,,unverified
+GT158,"Foreclosure",,,unverified
+GT159,"Deed in lieu of foreclosure",,,unverified
+GT160,"Abandoned pets",,,unverified
+GT161,"2010 United States foreclosure crisis",,,unverified
