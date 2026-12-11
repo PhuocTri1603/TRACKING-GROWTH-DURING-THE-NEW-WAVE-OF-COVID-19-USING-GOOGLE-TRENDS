@@ -55,6 +55,17 @@ jobs:
               if [ "$batches" -ge 2 ]; then break; fi
           done < <(python -c 'import os,pandas as p; d=p.read_csv("nowcasting/data/processed/trends_coverage.csv"); c=p.read_csv("nowcasting/config/country_groups.csv"); d=d[d.countries.isin(c.loc[c.weekday.eq(int(os.environ["GROUP_DAY"])),"geo"])]; d["present"]=d.observations.gt(0); g=d.groupby(["countries","frequency"]).present.sum().sort_values(); print(*(" ".join(k) for k in g.index),sep=chr(10))')
           if [ "$limited" = 1 ]; then echo "::warning::Rate limited; checkpoint saved; resume after cooldown"; fi
+      - name: Refresh GDP on Sunday
+        if: success() && github.ref_name == 'main'
+        env:
+          GROUP_DAY: ${{ inputs.weekday }}
+        run: |
+          export TZ=Asia/Ho_Chi_Minh
+          if [ "${GROUP_DAY:-$(date +%u)}" = 7 ]; then
+            python nowcasting/pipeline/refresh_gdp.py
+            git add nowcasting/data/adb/gdp_quarterly.csv
+            git diff --cached --quiet || (git commit -m "Refresh ADB GDP" && git pull --rebase origin main && git push origin HEAD:main)
+          fi
       - name: Prepare panel
         if: always()
         run: |
@@ -82,7 +93,7 @@ jobs:
           pip install numpy==1.26.4 scikit-learn==1.5.2 joblib==1.4.2
           python nowcasting/model/predict_rolling.py
           git add -f nowcasting/data/model/
-          git diff --cached --quiet || (git commit -m "Update rolling ANN predictions" && git push origin HEAD:main)
+          git diff --cached --quiet || (git commit -m "Update rolling ANN predictions" && git pull --rebase origin main && git push origin HEAD:main)
       - uses: actions/upload-artifact@v4
         if: always()
         with:
