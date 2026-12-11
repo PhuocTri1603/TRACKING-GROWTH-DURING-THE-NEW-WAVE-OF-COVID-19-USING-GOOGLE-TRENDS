@@ -1,0 +1,14 @@
+{
+  "training_rows": 1403,
+  "features": 161,
+  "countries": 22,
+  "training_end": "2021Q1",
+  "predictions": {
+    "monthly": 4466,
+    "quarterly": 1496,
+    "weekly": 4598
+  },
+  "model": "legacy_ann_ensemble",
+  "updated_trends_used": false,
+  "training_metrics": "not out-of-sample"
+}
