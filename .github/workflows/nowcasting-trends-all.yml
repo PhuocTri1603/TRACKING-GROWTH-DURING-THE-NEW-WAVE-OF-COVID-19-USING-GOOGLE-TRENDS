@@ -8,9 +8,6 @@ on:
         type: string
   schedule:
     - cron: '23 1 * * *'
-  push:
-    branches: [nowcasting/data-pipeline]
-    paths: ['.github/workflows/nowcasting-trends-all.yml']
 concurrency:
   group: nowcasting-trends-all
   cancel-in-progress: false
@@ -22,6 +19,8 @@ jobs:
     timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -45,14 +44,12 @@ jobs:
               
               dir="nowcasting/output/raw/$geo"
               if [ "$freq" = weekly ]; then dir="$dir/weekly"; fi
-              # Skip completed or previously attempted batches only when all eligible files exist.
-              if [ "$(find "$dir" -maxdepth 1 -name 'GT*.csv' 2>/dev/null | wc -l)" -ge 143 ]; then continue; fi
               rc=0
-              timeout 20m python nowcasting/pipeline/collect_batch.py --geo "$geo" --frequency "$freq" --limit 25 --topic-batch 1 --allow-candidates || rc=$?
+              timeout 20m python nowcasting/pipeline/collect_batch.py --geo "$geo" --frequency "$freq" --limit 25 --topic-batch 1 --allow-candidates --refresh || rc=$?
               batches=$((batches+1))
               cp -a nowcasting/output/raw/. nowcasting/data/checkpoint/raw/
               git add nowcasting/data/checkpoint/raw
-              git diff --cached --quiet || (git commit -m "Checkpoint Trends $geo $freq" && git push origin HEAD:nowcasting/data-pipeline) || exit 1
+              git diff --cached --quiet || (git commit -m "Checkpoint Trends $geo $freq" && git push origin HEAD:${GITHUB_REF_NAME}) || exit 1
               if [ "$rc" = 75 ]; then limited=1; break; fi
               if [ "$rc" != 0 ]; then echo "::warning::Collector exit $rc for $geo $freq"; fi
               if [ "$batches" -ge 2 ]; then break; fi
@@ -63,7 +60,7 @@ jobs:
         run: |
           python nowcasting/collection/prepare_panel.py
           git add nowcasting/data/processed
-          git diff --cached --quiet || (git commit -m "Update quarterly GDP Trends panel" && git push origin HEAD:nowcasting/data-pipeline)
+          git diff --cached --quiet || (git commit -m "Update quarterly GDP Trends panel" && git push origin HEAD:${GITHUB_REF_NAME})
       - name: Report coverage
         if: always()
         run: |
