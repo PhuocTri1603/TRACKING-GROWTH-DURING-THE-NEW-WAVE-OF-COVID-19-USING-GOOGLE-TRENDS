@@ -42,9 +42,9 @@ jobs:
               cp -a nowcasting/output/raw/. nowcasting/data/checkpoint/raw/
               git add nowcasting/data/checkpoint/raw
               git diff --cached --quiet || (git commit -m "Checkpoint Trends $geo $freq" && git push origin HEAD:nowcasting/data-pipeline) || exit 1
-              if [ "$rc" = 75 ]; then limited=1; break 2; fi
-              if [ "$batches" -ge 12 ]; then break 2; fi
-          done < <(python -c 'import pandas as p; d=p.read_csv("nowcasting/data/processed/trends_coverage.csv"); d["present"]=d.observations.gt(0); g=d.groupby(["countries","frequency"]).present.sum().sort_values(); print("\\n".join(" ".join(k) for k in g.index))')
+              if [ "$rc" = 75 ]; then limited=1; break; fi
+              if [ "$batches" -ge 12 ]; then break; fi
+          done < <(python -c 'import pandas as p; d=p.read_csv("nowcasting/data/processed/trends_coverage.csv"); d["present"]=d.observations.gt(0); g=d.groupby(["countries","frequency"]).present.sum().sort_values(); print(*( " ".join(k) for k in g.index), sep=chr(10))')
           if [ "$limited" = 1 ]; then echo "::warning::Rate limited; checkpoint saved; resume after cooldown"; fi
       - name: Prepare panel
         if: always()
