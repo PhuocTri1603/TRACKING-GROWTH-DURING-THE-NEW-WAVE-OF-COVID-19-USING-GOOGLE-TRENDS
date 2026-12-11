@@ -7,6 +7,7 @@ a.add_argument("--geo",default="VN")
 a.add_argument("--limit",type=int,default=10)
 a.add_argument("--registry",default="nowcasting/output/registry/features_candidates.csv")
 a.add_argument("--allow-candidates",action="store_true")
+a.add_argument("--topic-batch",type=int,choices=range(1,6),default=1)
 a.add_argument("--frequency",choices=["monthly","weekly"],default="monthly")
 args=a.parse_args()
 out=Path("nowcasting/output/raw")/args.geo
@@ -18,13 +19,15 @@ allowed=["verified"]+ (["unique_candidate"] if args.allow_candidates else [])
 count=0
 attempted=0
 rate_limited=False
-for row in f.itertuples():
-    if row.status not in allowed or not row.query_id: continue
-    dest=out/(row.feature_id+".csv")
-    if dest.exists(): continue
+pending=[r for r in f.itertuples() if r.status in allowed and r.query_id and not (out/(r.feature_id+".csv")).exists()]
+topics=[r for r in pending if r.query_type=="topic"]
+groups=[topics[i:i+args.topic_batch] for i in range(0,len(topics),args.topic_batch)]
+groups += [[r] for r in pending if r.query_type=="category"]
+for group in groups:
     if attempted>=args.limit: break
     attempted+=1
-    params=dict(kw_list=[""] if row.query_type=="category" else [row.query_id],cat=int(row.query_id) if row.query_type=="category" else 0,geo=args.geo,timeframe="2020-01-01 2026-12-10" if args.frequency=="monthly" else "2022-01-01 2026-12-10",gprop="")
+    row=group[0]
+    params=dict(kw_list=[""] if row.query_type=="category" else [r.query_id for r in group],cat=int(row.query_id) if row.query_type=="category" else 0,geo=args.geo,timeframe="2020-01-01 2026-12-10" if args.frequency=="monthly" else "2022-01-01 2026-12-10",gprop="")
     try:
         for attempt in range(3):
             try:
@@ -38,9 +41,21 @@ for row in f.itertuples():
         gaps=pd.Series(d.index).diff().dropna().dt.days
         expected=(27,32) if args.frequency=="monthly" else (7,7)
         if gaps.empty or not gaps.between(*expected).all(): raise ValueError("Unexpected frequency")
-        d.to_csv(dest)
-        dest.with_suffix(".json").write_text(json.dumps({"params":params,"status":row.status,"retrieved_at":pd.Timestamp.now(tz="UTC").isoformat()}))
-        count+=1
+        for item in group:
+            dest=out/(item.feature_id+".csv")
+            if item.query_type=="topic":
+                if item.query_id not in d.columns: continue
+                series=d[item.query_id]
+                # Do not accept all-zero or severely quantized grouped series.
+                if len(group)>1 and (series.max()<20 or (series>0).sum()<len(series)*0.5):
+                    continue
+                cols=[item.query_id]+(["isPartial"] if "isPartial" in d else [])
+                single=d[cols]
+            else:
+                single=d
+            single.to_csv(dest)
+            dest.with_suffix(".json").write_text(json.dumps({"params":params,"status":item.status,"normalization":"shared_request" if len(group)>1 else "single_request","retrieved_at":pd.Timestamp.now(tz="UTC").isoformat()}))
+            count+=1
         time.sleep(12)
     except Exception as e:
         (out/"error.json").write_text(json.dumps({"feature":row.feature_id,"error":str(e)}))
