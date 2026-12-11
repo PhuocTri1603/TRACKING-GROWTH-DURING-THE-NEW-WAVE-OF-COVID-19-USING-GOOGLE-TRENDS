@@ -72,6 +72,17 @@ jobs:
           if n!=7084:
               print("Collection incomplete; checkpoint retained")
           PY
+      - name: Update rolling ANN predictions
+        if: success() && github.ref_name == 'main'
+        run: |
+          if [ ! -f nowcasting/data/model/ann.joblib ]; then
+            echo "::warning::ANN bundle not initialized"
+            exit 0
+          fi
+          pip install numpy==1.26.4 scikit-learn==1.5.2 joblib==1.4.2
+          python nowcasting/model/predict_rolling.py
+          git add -f nowcasting/data/model/
+          git diff --cached --quiet || (git commit -m "Update rolling ANN predictions" && git push origin HEAD:main)
       - uses: actions/upload-artifact@v4
         if: always()
         with:
