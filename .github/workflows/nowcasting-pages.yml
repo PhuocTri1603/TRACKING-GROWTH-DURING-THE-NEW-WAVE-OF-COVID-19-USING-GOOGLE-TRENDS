@@ -39,6 +39,7 @@ jobs:
           cp nowcasting/data/model/nowcasts.csv nowcasting/data/model/rolling_status.json _site/data/
           cp nowcasting/data/processed/trends_coverage.csv _site/data/
           python nowcasting/site/export_shap.py
+          if [ -f nowcasting/data/model/rolling_shap.json ]; then cp nowcasting/data/model/rolling_shap.json _site/data/; fi
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
