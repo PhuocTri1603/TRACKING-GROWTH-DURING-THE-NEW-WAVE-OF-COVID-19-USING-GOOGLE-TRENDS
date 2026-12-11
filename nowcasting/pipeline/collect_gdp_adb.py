@@ -34,6 +34,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--aric-csv", type=Path, help="Verified ARIC quarterly GDP YoY export mapped to canonical columns")
     p.add_argument("--discover", action="store_true")
+    p.add_argument("--refresh", action="store_true")
     a = p.parse_args()
     out = ROOT / "output" / "adb_gdp"
     out.mkdir(parents=True, exist_ok=True)
@@ -76,7 +77,7 @@ def main():
             errors=[]
             for attempt in range(4):
                 try:
-                    cached=attempt==0 and file.exists()
+                    cached=attempt==0 and file.exists() and not a.refresh
                     if not cached:
                         with requests.Session() as session:
                             session.headers.update({"User-Agent":"GDP Nowcasting Observatory research collector","Referer":ARIC})
