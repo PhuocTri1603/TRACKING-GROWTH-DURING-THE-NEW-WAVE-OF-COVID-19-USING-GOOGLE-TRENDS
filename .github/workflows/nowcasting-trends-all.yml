@@ -1,6 +1,8 @@
 name: Nowcasting Sprint 1.3
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '23 */6 * * *'
   push:
     branches: [nowcasting/data-pipeline]
     paths: ['.github/workflows/nowcasting-trends-all.yml']
@@ -26,20 +28,41 @@ jobs:
           cp -a nowcasting/data/checkpoint/. nowcasting/output/
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for geo in VN AM AU AZ BN CN GE HK ID IN JP KG KR KZ LK MN MY NZ PH SG TH TW; do
-            for freq in monthly weekly; do
-              timeout 35m python nowcasting/pipeline/collect_batch.py --geo "$geo" --frequency "$freq" --limit 161 --allow-candidates || true
+          limited=0
+          batches=0
+          while read -r geo freq; do
+              
+              dir="nowcasting/output/raw/$geo"
+              if [ "$freq" = weekly ]; then dir="$dir/weekly"; fi
+              # Skip completed or previously attempted batches only when all eligible files exist.
+              if [ "$(find "$dir" -maxdepth 1 -name 'GT*.csv' 2>/dev/null | wc -l)" -ge 143 ]; then continue; fi
+              rc=0
+              timeout 20m python nowcasting/pipeline/collect_batch.py --geo "$geo" --frequency "$freq" --limit 40 --allow-candidates || rc=$?
+              batches=$((batches+1))
               cp -a nowcasting/output/raw/. nowcasting/data/checkpoint/raw/
               git add nowcasting/data/checkpoint/raw
               git diff --cached --quiet || (git commit -m "Checkpoint Trends $geo $freq" && git push origin HEAD:nowcasting/data-pipeline) || exit 1
-            done
-          done
+              if [ "$rc" = 75 ]; then limited=1; break 2; fi
+              if [ "$batches" -ge 12 ]; then break 2; fi
+          done < <(python -c 'import pandas as p; d=p.read_csv("nowcasting/data/processed/trends_coverage.csv"); d["present"]=d.observations.gt(0); g=d.groupby(["countries","frequency"]).present.sum().sort_values(); print("\\n".join(" ".join(k) for k in g.index))')
+          if [ "$limited" = 1 ]; then echo "::warning::Rate limited; checkpoint saved; resume after cooldown"; fi
       - name: Prepare panel
         if: always()
         run: |
           python nowcasting/collection/prepare_panel.py
           git add nowcasting/data/processed
           git diff --cached --quiet || (git commit -m "Update quarterly GDP Trends panel" && git push origin HEAD:nowcasting/data-pipeline)
+      - name: Report coverage gate
+        if: always()
+        run: |
+          python - <<'PY'
+          import pandas as pd
+          d=pd.read_csv("nowcasting/data/processed/trends_coverage.csv")
+          n=int((d.observations>0).sum())
+          print(f"Coverage {n}/{len(d)}")
+          if n!=7084:
+              raise SystemExit("Collection incomplete; checkpoint retained")
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
