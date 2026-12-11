@@ -12,6 +12,7 @@ reg=pd.read_csv(root/"data/checkpoint/registry/features_candidates.csv",dtype=st
 assert set(reg.legacy_name)==set(features) and len(reg)==161
 raw=root/"data/checkpoint/raw"
 results=[]
+inputs=[]
 coverage=[]
 for geo in bundle["countries"]:
     monthly={}
@@ -62,9 +63,59 @@ for geo in bundle["countries"]:
         x=x.loc[observed.gt(0)&np.isfinite(x).all(axis=1)]
         if x.empty: continue
         dates=x.index.to_timestamp(how="start" if freq!="quarterly" else "end").normalize()
-        for c in bundle["countries"]: x[c]=float(c==geo)
-        y=np.mean([m.predict(x) for m in bundle["models"]],axis=0)
-        results.append(pd.DataFrame(dict(date=dates.strftime("%Y-%m-%d"),countries=geo,frequency=freq,nowcast=y,source="rolling_provisional")))
+        inputs.append((geo,freq,dates,x.copy(),observed.reindex(x.index)))
+from sklearn.neural_network import MLPRegressor
+import hashlib
+train=pd.read_csv("train1.csv")
+train["date"]=pd.PeriodIndex(train.date,freq="Q").to_timestamp(how="end").strftime("%Y-%m-%d")
+gdp=pd.read_csv(root/"data/adb/gdp_quarterly.csv")
+extra=[]
+for geo,freq,dates,x,observed in inputs:
+    if freq!="quarterly": continue
+    d=x.reset_index(drop=True)
+    d["date"]=dates.strftime("%Y-%m-%d")
+    d["countries"]=geo
+    d=d.merge(gdp[["date","countries","growth"]],on=["date","countries"])
+    extra.append(d)
+if extra:
+    train=pd.concat([train,*extra],ignore_index=True).drop_duplicates(["date","countries"],keep="first")
+def design(x,geo):
+    return pd.concat([x[features],pd.DataFrame({c:float(c==geo) for c in bundle["countries"]},index=x.index)],axis=1)
+X=pd.concat([train[features],pd.DataFrame({c:train.countries.eq(c).astype(float) for c in bundle["countries"]})],axis=1)
+signature=hashlib.sha256(train.to_csv(index=False).encode()).hexdigest()
+if extra and len(train)>1403 and bundle.get("training_signature")!=signature:
+    bundle["models"]=[MLPRegressor(hidden_layer_sizes=(300,10),solver="adam",activation="relu",learning_rate_init=.001,tol=1e-4,max_iter=7000,early_stopping=True,random_state=seed).fit(X,train.growth) for seed in range(0,5000,1000)]
+    bundle["training_signature"]=signature
+    bundle["training_rows"]=len(train)
+    joblib.dump(bundle,out/"ann.joblib")
+def predict(x):
+    return np.mean([m.predict(x) for m in bundle["models"]],axis=0)
+# Sampled permutation Shapley: four antithetic pairs against one training reference.
+# Latest observation per economy/frequency only, with explicit baseline.
+baseline=X.mean(axis=0).to_numpy()
+rng=np.random.default_rng(42)
+shap_rows=[]
+for geo,freq,dates,x,observed in inputs:
+    z=design(x,geo)
+    y=predict(z)
+    results.append(pd.DataFrame(dict(date=dates.strftime("%Y-%m-%d"),countries=geo,frequency=freq,nowcast=y,source="rolling_provisional")))
+    point=z.iloc[-1].to_numpy()
+    n=len(point)
+    orders=[]
+    for _ in range(4):
+        order=rng.permutation(n)
+        orders.extend([order,order[::-1]])
+    paths=[]
+    for order in orders:
+        a=np.tile(baseline,(n+1,1))
+        for k,j in enumerate(order): a[k+1:,j]=point[j]
+        paths.append(a)
+    p=predict(pd.DataFrame(np.concatenate(paths),columns=z.columns)).reshape(len(orders),n+1)
+    phi=np.zeros(n)
+    for order,vals in zip(orders,p): phi[order]+=np.diff(vals)/len(orders)
+    shap_rows.append(dict(countries=geo,frequency=freq,date=dates[-1].strftime("%Y-%m-%d"),features=features,values=phi[:len(features)].tolist(),baseline=float(p[0,0]),country_contribution=float(phi[len(features):].sum()),nowcast=float(y[-1]),source="rolling_provisional",method="sampled_permutation_8_mean_reference"))
+(out/"rolling_shap.json").write_text(json.dumps(shap_rows,allow_nan=False))
+print("Training rows:",len(train),"Latest SHAP explanations:",len(shap_rows))
 old=pd.read_csv(out/"nowcasts.csv")
 if results:
     new=pd.concat(results,ignore_index=True)
