@@ -7,7 +7,10 @@ on:
       - 'nowcasting/model/**'
       - '.github/workflows/nowcasting-ann.yml'
 permissions:
-  contents: read
+  contents: write
+concurrency:
+  group: nowcasting-trends-all
+  cancel-in-progress: false
 jobs:
   train:
     runs-on: ubuntu-22.04
@@ -18,11 +21,21 @@ jobs:
       MKL_NUM_THREADS: '1'
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
       - run: pip install pandas==2.2.3 numpy==1.26.4 scikit-learn==1.5.2 joblib==1.4.2
-      - run: python nowcasting/model/train_legacy.py
+      - run: |
+          if [ ! -f nowcasting/data/model/ann.joblib ]; then
+            python nowcasting/model/train_legacy.py
+          fi
+          python nowcasting/model/predict_rolling.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f nowcasting/data/model/
+          git diff --cached --quiet || (git commit -m "Persist ANN and rolling tracker outputs" && git push origin HEAD:main)
       - uses: actions/upload-artifact@v4
         with:
           name: ann-nowcasting-engine
