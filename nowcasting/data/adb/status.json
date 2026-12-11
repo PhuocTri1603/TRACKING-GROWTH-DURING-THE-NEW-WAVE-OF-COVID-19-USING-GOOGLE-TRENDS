@@ -1,0 +1,336 @@
+{
+  "retrieved_at": "2026-12-10T20:56:20.256432+00:00",
+  "aric_url": "https://aric.adb.org/macroindicators/userdefined",
+  "AM": {
+    "status": "collected",
+    "rows": 86,
+    "latest": "2026-06-30 00:00:00",
+    "cached": true,
+    "metadata": {
+      "Country:": "Armenia",
+      "Sector:": "Real Sector and Prices",
+      "Indicator:": "GDP Growth (y-o-y, %)",
+      "Source:": "CEIC database",
+      "Unit:": "Percent",
+      "Currency:": "none",
+      "Note:": ""
+    }
+  },
+  "AU": {
+    "status": "collected",
+    "rows": 86,
+    "latest": "2026-06-30 00:00:00",
+    "cached": true,
+    "metadata": {
+      "Country:": "Australia",
+      "Sector:": "Real Sector and Prices",
+      "Indicator:": "GDP Growth (y-o-y, %)",
+      "Source:": "CEIC database",
+      "Unit:": "Percent",
+      "Currency:": "none",
+      "Note:": ""
+    }
+  },
+  "AZ": {
+    "status": "collected",
+    "rows": 86,
+    "latest": "2026-06-30 00:00:00",
+    "cached": true,
+    "metadata": {
+      "Country:": "Azerbaijan",
+      "Sector:": "Real Sector and Prices",
+      "Indicator:": "GDP Growth (y-o-y, %)",
+      "Source:": "CEIC database",
+      "Unit:": "Percent",
+      "Currency:": "none",
+      "Note:": ""
+    }
+  },
+  "BN": {
+    "status": "collected",
+    "rows": 86,
+    "latest": "2026-06-30 00:00:00",
+    "cached": true,
+    "metadata": {
+      "Country:": "Brunei Darussalam",
+      "Sector:": "Real Sector and Prices",
+      "Indicator:": "GDP Growth (y-o-y, %)",
+      "Source:": "CEIC database",
+      "Unit:": "Percent",
+      "Currency:": "none",
+      "Note:": ""
+    }
+  },
+  "CN": {
+    "status": "collected",
+    "rows": 87,
+    "latest": "2026-09-30 00:00:00",
+    "cached": true,
+    "metadata": {
+      "Country:": "People's Republic of China",
+      "Sector:": "Real Sector and Prices",
+      "Indicator:": "GDP Growth (y-o-y, %)",
+      "Source:": "CEIC database",
+      "Unit:": "Percent",
+      "Currency:": "none",
+      "Note:": ""
+    }
+  },
+  "GE": {
+    "status": "collected",
+    "rows": 86,
+    "latest": "2026-06-30 00:00:00",
+    "cached": true,
+    "metadata": {
+      "Country:": "Georgia",
+      "Sector:": "Real Sector and Prices",
+      "Indicator:": "GDP Growth (y-o-y, %)",
+      "Source:": "CEIC database",
+      "Unit:": "Percent",
+      "Currency:": "none",
+      "Note:": ""
+    }
+  },
+  "HK": {
+    "status": "collected",
+    "rows": 86,
+    "latest": "2026-06-30 00:00:00",
+    "cached": false,
+    "metadata": {
+      "Country:": "Hong Kong, China",
+      "Sector:": "Real Sector and Prices",
+      "Indicator:": "GDP Growth (y-o-y, %)",
+      "Source:": "CEIC database,Census and Statistics Department",
+      "Unit:": "Percent",
+      "Currency:": "none",
+      "Note:": ""
+    }
+  },
+  "ID": {
+    "status": "collected",
+    "rows": 87,
+    "latest": "2026-09-30 00:00:00",
+    "cached": true,
+    "metadata": {
+      "Country:": "Indonesia",
+      "Sector:": "Real Sector and Prices",
+      "Indicator:": "GDP Growth (y-o-y, %)",
+      "Source:": "CEIC database",
+      "Unit:": "Percent",
+      "Currency:": "none",
+      "Note:": ""
+    }
+  },
+  "IN": {
+    "status": "collected",
+    "rows": 85,
+    "latest": "2026-03-31 00:00:00",
+    "cached": true,
+    "metadata": {
+      "Country:": "India",
+      "Sector:": "Real Sector and Prices",
+      "Indicator:": "GDP Growth (y-o-y, %)",
+      "Source:": "CEIC database,Ministry of Statistics and Program Implementation",
+      "Unit:": "Percent",
+      "Currency:": "none",
+      "Note:": ""
+    }
+  },
+  "JP": {
+    "status": "collected",
+    "rows": 86,
+    "latest": "2026-06-30 00:00:00",
+    "cached": true,
+    "metadata": {
+      "Country:": "Japan",
+      "Sector:": "Real Sector and Prices",
+      "Indicator:": "GDP Growth (y-o-y, %)",
+      "Source:": "CEIC database",
+      "Unit:": "Percent",
+      "Currency:": "none",
+      "Note:": ""
+    }
+  },
+  "KG": {
+    "status": "collected",
+    "rows": 55,
+    "latest": "2026-09-30 00:00:00",
+    "cached": true,
+    "metadata": {
+      "Country:": "Kyrgyz Republic",
+      "Sector:": "Real Sector and Prices",
+      "Indicator:": "GDP Growth (y-o-y, %)",
+      "Source:": "CEIC database",
+      "Unit:": "Percent",
+      "Currency:": "none",
+      "Note:": ""
+    }
+  },
+  "KR": {
+    "status": "collected",
+    "rows": 87,
+    "latest": "2026-09-30 00:00:00",
+    "cached": true,
+    "metadata": {
+      "Country:": "Republic of Korea",
+      "Sector:": "Real Sector and Prices",
+      "Indicator:": "GDP Growth (y-o-y, %)",
+      "Source:": "CEIC database",
+      "Unit:": "Percent",
+      "Currency:": "none",
+      "Note:": ""
+    }
+  },
+  "KZ": {
+    "status": "collected",
+    "rows": 85,
+    "latest": "2026-03-31 00:00:00",
+    "cached": true,
+    "metadata": {
+      "Country:": "Kazakhstan",
+      "Sector:": "Real Sector and Prices",
+      "Indicator:": "GDP Growth (y-o-y, %)",
+      "Source:": "CEIC database",
+      "Unit:": "Percent",
+      "Currency:": "none",
+      "Note:": ""
+    }
+  },
+  "LK": {
+    "status": "collected",
+    "rows": 62,
+    "latest": "2026-06-30 00:00:00",
+    "cached": true,
+    "metadata": {
+      "Country:": "Sri Lanka",
+      "Sector:": "Real Sector and Prices",
+      "Indicator:": "GDP Growth (y-o-y, %)",
+      "Source:": "CEIC database",
+      "Unit:": "Percent",
+      "Currency:": "none",
+      "Note:": ""
+    }
+  },
+  "MN": {
+    "status": "collected",
+    "rows": 82,
+    "latest": "2026-06-30 00:00:00",
+    "cached": false,
+    "metadata": {
+      "Country:": "Mongolia",
+      "Sector:": "Real Sector and Prices",
+      "Indicator:": "GDP Growth (y-o-y, %)",
+      "Source:": "CEIC database",
+      "Unit:": "Percent",
+      "Currency:": "none",
+      "Note:": ""
+    }
+  },
+  "MY": {
+    "status": "collected",
+    "rows": 86,
+    "latest": "2026-06-30 00:00:00",
+    "cached": true,
+    "metadata": {
+      "Country:": "Malaysia",
+      "Sector:": "Real Sector and Prices",
+      "Indicator:": "GDP Growth (y-o-y, %)",
+      "Source:": "CEIC database",
+      "Unit:": "Percent",
+      "Currency:": "none",
+      "Note:": ""
+    }
+  },
+  "NZ": {
+    "status": "collected",
+    "rows": 86,
+    "latest": "2026-06-30 00:00:00",
+    "cached": false,
+    "metadata": {
+      "Country:": "New Zealand",
+      "Sector:": "Real Sector and Prices",
+      "Indicator:": "GDP Growth (y-o-y, %)",
+      "Source:": "CEIC database",
+      "Unit:": "Percent",
+      "Currency:": "none",
+      "Note:": ""
+    }
+  },
+  "PH": {
+    "status": "collected",
+    "rows": 87,
+    "latest": "2026-09-30 00:00:00",
+    "cached": true,
+    "metadata": {
+      "Country:": "Philippines",
+      "Sector:": "Real Sector and Prices",
+      "Indicator:": "GDP Growth (y-o-y, %)",
+      "Source:": "CEIC database",
+      "Unit:": "Percent",
+      "Currency:": "none",
+      "Note:": ""
+    }
+  },
+  "SG": {
+    "status": "collected",
+    "rows": 87,
+    "latest": "2026-09-30 00:00:00",
+    "cached": true,
+    "metadata": {
+      "Country:": "Singapore",
+      "Sector:": "Real Sector and Prices",
+      "Indicator:": "GDP Growth (y-o-y, %)",
+      "Source:": "CEIC database",
+      "Unit:": "Percent",
+      "Currency:": "none",
+      "Note:": ""
+    }
+  },
+  "TH": {
+    "status": "collected",
+    "rows": 86,
+    "latest": "2026-06-30 00:00:00",
+    "cached": true,
+    "metadata": {
+      "Country:": "Thailand",
+      "Sector:": "Real Sector and Prices",
+      "Indicator:": "GDP Growth (y-o-y, %)",
+      "Source:": "CEIC database",
+      "Unit:": "Percent",
+      "Currency:": "none",
+      "Note:": ""
+    }
+  },
+  "TW": {
+    "status": "collected",
+    "rows": 87,
+    "latest": "2026-09-30 00:00:00",
+    "cached": true,
+    "metadata": {
+      "Country:": "Taipei,China",
+      "Sector:": "Real Sector and Prices",
+      "Indicator:": "GDP Growth (y-o-y, %)",
+      "Source:": "CEIC database",
+      "Unit:": "Percent",
+      "Currency:": "none",
+      "Note:": ""
+    }
+  },
+  "VN": {
+    "status": "collected",
+    "rows": 87,
+    "latest": "2026-09-30 00:00:00",
+    "cached": false,
+    "metadata": {
+      "Country:": "Viet Nam",
+      "Sector:": "Real Sector and Prices",
+      "Indicator:": "GDP Growth (y-o-y, %)",
+      "Source:": "CEIC database,General Statistics Office",
+      "Unit:": "Percent",
+      "Currency:": "none",
+      "Note:": ""
+    }
+  },
+  "economies": 22,
+  "status": "complete"
+}

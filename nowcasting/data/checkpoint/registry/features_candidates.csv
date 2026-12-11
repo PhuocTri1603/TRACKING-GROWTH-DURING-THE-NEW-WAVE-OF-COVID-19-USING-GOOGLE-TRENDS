@@ -1,0 +1,162 @@
+feature_id,legacy_name,query_type,query_id,status
+GT001,Events & Listings,category,569,unique_candidate
+GT002,Business Services,category,329,unique_candidate
+GT003,Entertainment Industry,category,612,unique_candidate
+GT004,Performing Arts,category,23,unique_candidate
+GT005,Recruitment & Staffing,category,330,unique_candidate
+GT006,Internet & Telecom,category,13,unique_candidate
+GT007,Autos & Vehicles,category,47,unique_candidate
+GT008,Office Supplies,category,95,unique_candidate
+GT009,Programming,category,31,unique_candidate
+GT010,Vehicle Brands,category,815,unique_candidate
+GT011,Bankruptcy,category,423,unique_candidate
+GT012,Finance,category,7,unique_candidate
+GT013,Vehicle Licensing & Registration,category,170,unique_candidate
+GT014,Credit & Lending,category,279,unique_candidate
+GT015,Insurance,category,38,unique_candidate
+GT016,Health Insurance,category,249,unique_candidate
+GT017,Commercial Lending,category,1160,unique_candidate
+GT018,Real Estate,category,29,unique_candidate
+GT019,Food & Drink,category,71,unique_candidate
+GT020,College Financing,category,813,unique_candidate
+GT021,Legal Services,category,969,unique_candidate
+GT022,Restaurants,category,276,unique_candidate
+GT023,Home Financing,category,466,unique_candidate
+GT024,Architecture,category,477,unique_candidate
+GT025,Doctors' Offices,category,634,unique_candidate
+GT026,Auto Financing,category,468,unique_candidate
+GT027,Advertising & Marketing,category,25,unique_candidate
+GT028,Hospitals & Treatment Centers,category,250,unique_candidate
+GT029,Agriculture & Forestry,category,46,unique_candidate
+GT030,Veterinarians,category,380,unique_candidate
+GT031,Emergency Services,category,168,unique_candidate
+GT032,Forestry,category,750,unique_candidate
+GT033,Mental Health,category,437,unique_candidate
+GT034,Aquaculture,category,747,unique_candidate
+GT035,Travel Agencies & Services,category,1010,unique_candidate
+GT036,Home & Garden,category,11,unique_candidate
+GT037,Grocery & Food Retailers,category,121,unique_candidate
+GT038,Fire & Security Services,category,726,unique_candidate
+GT039,Tobacco Products,category,123,unique_candidate
+GT040,Government,category,76,unique_candidate
+GT041,Real Estate Agencies,category,96,unique_candidate
+GT042,Footwear,category,697,unique_candidate
+GT043,Education,category,74,unique_candidate
+GT044,Shopping,category,18,unique_candidate
+GT045,Medical Facilities & Services,category,256,unique_candidate
+GT046,Travel,category,67,unique_candidate
+GT047,Printing & Publishing,category,1176,unique_candidate
+GT048,Social Services,category,508,unique_candidate
+GT049,Hotels & Accommodations,category,179,unique_candidate
+GT050,Fuel Economy & Gas Prices,category,1268,unique_candidate
+GT051,Computers & Electronics,category,5,unique_candidate
+GT052,Chemicals Industry,category,288,unique_candidate
+GT053,Sports,category,20,unique_candidate
+GT054,Apparel,category,68,unique_candidate
+GT055,Pharmacy,category,248,unique_candidate
+GT056,Professional & Trade Associations,category,1199,unique_candidate
+GT057,Consumer Electronics,category,78,unique_candidate
+GT058,Computer Hardware,category,30,unique_candidate
+GT059,Luxury Goods,category,696,unique_candidate
+GT060,Industrial Materials & Equipment,category,287,unique_candidate
+GT061,Unwanted Body & Facial Hair Remova,category,144,unique_candidate
+GT062,Agricultural Equipment,category,748,unique_candidate
+GT063,Boats & Watercraft,category,1140,unique_candidate
+GT064,Alcoholic Beverages,category,277,unique_candidate
+GT065,Construction & Maintenance,category,48,unique_candidate
+GT066,Retail Trade,category,841,unique_candidate
+GT067,Building Materials & Supplies,category,650,unique_candidate
+GT068,Pharmaceuticals & Biotech,category,255,unique_candidate
+GT069,Freight & Trucking,category,289,unique_candidate
+GT070,Civil Engineering,category,651,unique_candidate
+GT071,Transportation & Logistics,category,50,unique_candidate
+GT072,Maritime Transport,category,665,unique_candidate
+GT073,Construction Consulting & Contract,category,652,unique_candidate
+GT074,Distribution & Logistics,category,664,unique_candidate
+GT075,Aviation,category,662,unique_candidate
+GT076,Home Improvement,category,158,unique_candidate
+GT077,Jobs,category,60,unique_candidate
+GT078,Import & Export,category,354,unique_candidate
+GT079,Entertainment Media,category,1143,unique_candidate
+GT080,Developer Jobs,category,802,unique_candidate
+GT081,Rail Transport,category,666,unique_candidate
+GT082,Gifts & Special Event Items,category,70,unique_candidate
+GT083,Food Production,category,621,unique_candidate
+GT084,Mail & Package Delivery,category,1150,unique_candidate
+GT085,Home Appliances,category,271,unique_candidate
+GT086,Home Furnishings,category,270,unique_candidate
+GT087,Birthday,topic,/m/01kcnl,unique_candidate
+GT088,Birthday card,topic,/g/11f15dfhh7,unique_candidate
+GT089,Employment agency,topic,/m/0d3fyv,unique_candidate
+GT090,Unemployment benefits,topic,/m/0218w7,unique_candidate
+GT091,Unemployment benefits in Texas,topic,/g/11jg4ldpyf,unique_candidate
+GT092,Unemployment benefits in France,topic,/m/0jt7xwz,unique_candidate
+GT093,"A World Without Work: Technology, Automation, and How We Should Respond",topic,/g/11fl1rz2wz,unique_candidate
+GT094,Recruitment,topic,/m/03nw7w,unique_candidate
+GT095,Military recruitment,topic,/m/08tqx8,unique_candidate
+GT096,Recruitment advertising,topic,/g/121k2p3x,unique_candidate
+GT097,Civil service entrance examination,topic,/m/02p18sk,unique_candidate
+GT098,Investment,topic,,request_failed
+GT099,investment,topic,,request_failed
+GT100,Return on investment,topic,/m/0h3p28z,unique_candidate
+GT101,Investment fund,topic,/m/08nwn8,unique_candidate
+GT102,Job interview,topic,/m/05y7_j,unique_candidate
+GT103,economic crisis,topic,/g/1211cg58,unique_candidate
+GT104,Unemployment,topic,/m/07s_c,unique_candidate
+GT105,Unemployment insurance in Japan,topic,/m/0k0pxrc,unique_candidate
+GT106,Natural rate of unemployment,topic,/m/02p2c9s,unique_candidate
+GT107,Financial crisis,topic,/m/088p1q,unique_candidate
+GT108,Financial crisis of 2007–2008,topic,,needs_review
+GT109,1997 Asian financial crisis,topic,/m/01mxnf,unique_candidate
+GT110,Government debt,topic,/m/033gpp,unique_candidate
+GT111,National debt of the United States,topic,/m/01vnp9,unique_candidate
+GT112,Bureau of the Fiscal Service,topic,/g/11y3xss02q,unique_candidate
+GT113,Office Space,topic,,needs_review
+GT114,Job Search,topic,,needs_review
+GT115,Job,topic,,needs_review
+GT116,Temporary Solutions,topic,/g/11b5ypr_nn,unique_candidate
+GT117,United States housing bubble,topic,,needs_review
+GT118,Housing in Israel,topic,/m/09v3khf,unique_candidate
+GT119,Capital Returns: Investing Through the Capital Cycle: A Money Manager’s Reports 2002-15,topic,,needs_review
+GT120,The Poor Had No Lawyers: Who Owns Scotland and How They Got it,topic,,needs_review
+GT121,House price index,topic,/m/0gn3x3,unique_candidate
+GT122,Case–Shiller index,topic,/m/03gsy96,unique_candidate
+GT123,Mortgage loan,topic,/m/0273t5w,unique_candidate
+GT124,Mortgage law,topic,/m/01m123,unique_candidate
+GT125,Mortgage calculator,topic,/m/0dfm1w,unique_candidate
+GT126,Fixed-rate mortgage,topic,/m/025tgfr,unique_candidate
+GT127,Crisis 1,topic,,needs_review
+GT128,Crisis 2,topic,,needs_review
+GT129,Crisis hotline,topic,/m/03rfz7,unique_candidate
+GT130,Loan,topic,/m/01dnzs,unique_candidate
+GT131,loan,topic,,needs_review
+GT132,Loanword,topic,/m/0g8n5,unique_candidate
+GT133,Interest,topic,,needs_review
+GT134,Interest rate,topic,/m/04n7dpf,unique_candidate
+GT135,Student loan,topic,/m/02crs_,unique_candidate
+GT136,Student Loan Fund,topic,/g/121bk8gc,unique_candidate
+GT137,Affordable Housing 2,topic,,needs_review
+GT138,Affordable Housing 1,topic,,needs_review
+GT139,Recession,topic,/m/06bmj,unique_candidate
+GT140,Gingival recession,topic,/m/0dr8s9,unique_candidate
+GT141,Coronavirus recession,topic,/g/11j5frgy02,unique_candidate
+GT142,Global recession,topic,/m/04_1hv3,unique_candidate
+GT143,Stock market crash,topic,/m/0gz_4,unique_candidate
+GT144,Force,topic,,needs_review
+GT145,Strength training,topic,/m/04lbbc,unique_candidate
+GT146,Bankruptcy.1,topic,,needs_review
+GT147,Online banking,topic,/m/0352k1,unique_candidate
+GT148,Personal bankruptcy,topic,/m/01vjsq,unique_candidate
+GT149,"Chapter 7, Title 11, United States Code",topic,/m/0h1dr,unique_candidate
+GT150,Bankruptcy proceedings,topic,/g/1229dkk4,unique_candidate
+GT151,Export,topic,,request_failed
+GT152,commercial building,topic,/g/121gd9s1,unique_candidate
+GT153,Baggage,topic,/m/03w7y7,unique_candidate
+GT154,Hand luggage,topic,/m/07k55_3,unique_candidate
+GT155,Bag tag,topic,/m/087xfl,unique_candidate
+GT156,Luggage carrier,topic,/m/03h0typ,unique_candidate
+GT157,"Mergers, Acquisitions, and Other Restructuring Activities: An Integrated Approach to Process, Tools, Cases, and Solutions",topic,/g/1ydw76zpn,unique_candidate
+GT158,Foreclosure,topic,/m/02tp2m,unique_candidate
+GT159,Deed in lieu of foreclosure,topic,/m/08l37x,unique_candidate
+GT160,Abandoned pets,topic,/m/076zpk1,unique_candidate
+GT161,2010 United States foreclosure crisis,topic,/m/0dllzkg,unique_candidate

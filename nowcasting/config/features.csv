@@ -1,0 +1,162 @@
+feature_id,legacy_name,query_type,query_id,status
+GT001,"Events & Listings",category,,needs_category_id
+GT002,"Business Services",category,,needs_category_id
+GT003,"Entertainment Industry",category,,needs_category_id
+GT004,"Performing Arts",category,,needs_category_id
+GT005,"Recruitment & Staffing",category,,needs_category_id
+GT006,"Internet & Telecom",category,,needs_category_id
+GT007,"Autos & Vehicles",category,,needs_category_id
+GT008,"Office Supplies",category,,needs_category_id
+GT009,"Programming",category,,needs_category_id
+GT010,"Vehicle Brands",category,,needs_category_id
+GT011,"Bankruptcy",category,,needs_category_id
+GT012,"Finance",category,,needs_category_id
+GT013,"Vehicle Licensing & Registration",category,,needs_category_id
+GT014,"Credit & Lending",category,,needs_category_id
+GT015,"Insurance",category,,needs_category_id
+GT016,"Health Insurance",category,,needs_category_id
+GT017,"Commercial Lending",category,,needs_category_id
+GT018,"Real Estate",category,,needs_category_id
+GT019,"Food & Drink",category,,needs_category_id
+GT020,"College Financing",category,,needs_category_id
+GT021,"Legal Services",category,,needs_category_id
+GT022,"Restaurants",category,,needs_category_id
+GT023,"Home Financing",category,,needs_category_id
+GT024,"Architecture",category,,needs_category_id
+GT025,"Doctors' Offices",category,,needs_category_id
+GT026,"Auto Financing",category,,needs_category_id
+GT027,"Advertising & Marketing",category,,needs_category_id
+GT028,"Hospitals & Treatment Centers",category,,needs_category_id
+GT029,"Agriculture & Forestry",category,,needs_category_id
+GT030,"Veterinarians",category,,needs_category_id
+GT031,"Emergency Services",category,,needs_category_id
+GT032,"Forestry",category,,needs_category_id
+GT033,"Mental Health",category,,needs_category_id
+GT034,"Aquaculture",category,,needs_category_id
+GT035,"Travel Agencies & Services",category,,needs_category_id
+GT036,"Home & Garden",category,,needs_category_id
+GT037,"Grocery & Food Retailers",category,,needs_category_id
+GT038,"Fire & Security Services",category,,needs_category_id
+GT039,"Tobacco Products",category,,needs_category_id
+GT040,"Government",category,,needs_category_id
+GT041,"Real Estate Agencies",category,,needs_category_id
+GT042,"Footwear",category,,needs_category_id
+GT043,"Education",category,,needs_category_id
+GT044,"Shopping",category,,needs_category_id
+GT045,"Medical Facilities & Services",category,,needs_category_id
+GT046,"Travel",category,,needs_category_id
+GT047,"Printing & Publishing",category,,needs_category_id
+GT048,"Social Services",category,,needs_category_id
+GT049,"Hotels & Accommodations",category,,needs_category_id
+GT050,"Fuel Economy & Gas Prices",category,,needs_category_id
+GT051,"Computers & Electronics",category,,needs_category_id
+GT052,"Chemicals Industry",category,,needs_category_id
+GT053,"Sports",category,,needs_category_id
+GT054,"Apparel",category,,needs_category_id
+GT055,"Pharmacy",category,,needs_category_id
+GT056,"Professional & Trade Associations",category,,needs_category_id
+GT057,"Consumer Electronics",category,,needs_category_id
+GT058,"Computer Hardware",category,,needs_category_id
+GT059,"Luxury Goods",category,,needs_category_id
+GT060,"Industrial Materials & Equipment",category,,needs_category_id
+GT061,"Unwanted Body & Facial Hair Remova",category,,needs_category_id
+GT062,"Agricultural Equipment",category,,needs_category_id
+GT063,"Boats & Watercraft",category,,needs_category_id
+GT064,"Alcoholic Beverages",category,,needs_category_id
+GT065,"Construction & Maintenance",category,,needs_category_id
+GT066,"Retail Trade",category,,needs_category_id
+GT067,"Building Materials & Supplies",category,,needs_category_id
+GT068,"Pharmaceuticals & Biotech",category,,needs_category_id
+GT069,"Freight & Trucking",category,,needs_category_id
+GT070,"Civil Engineering",category,,needs_category_id
+GT071,"Transportation & Logistics",category,,needs_category_id
+GT072,"Maritime Transport",category,,needs_category_id
+GT073,"Construction Consulting & Contract",category,,needs_category_id
+GT074,"Distribution & Logistics",category,,needs_category_id
+GT075,"Aviation",category,,needs_category_id
+GT076,"Home Improvement",category,,needs_category_id
+GT077,"Jobs",category,,needs_category_id
+GT078,"Import & Export",category,,needs_category_id
+GT079,"Entertainment Media",category,,needs_category_id
+GT080,"Developer Jobs",category,,needs_category_id
+GT081,"Rail Transport",category,,needs_category_id
+GT082,"Gifts & Special Event Items",category,,needs_category_id
+GT083,"Food Production",category,,needs_category_id
+GT084,"Mail & Package Delivery",category,,needs_category_id
+GT085,"Home Appliances",category,,needs_category_id
+GT086,"Home Furnishings",category,,needs_category_id
+GT087,"Birthday",topic,,needs_topic_mid
+GT088,"Birthday card",topic,,needs_topic_mid
+GT089,"Employment agency",topic,,needs_topic_mid
+GT090,"Unemployment benefits",topic,,needs_topic_mid
+GT091,"Unemployment benefits in Texas",topic,,needs_topic_mid
+GT092,"Unemployment benefits in France",topic,,needs_topic_mid
+GT093,"A World Without Work: Technology, Automation, and How We Should Respond",topic,,needs_topic_mid
+GT094,"Recruitment",topic,,needs_topic_mid
+GT095,"Military recruitment",topic,,needs_topic_mid
+GT096,"Recruitment advertising",topic,,needs_topic_mid
+GT097,"Civil service entrance examination",topic,,needs_topic_mid
+GT098,"Investment",topic,,needs_topic_mid
+GT099,"investment",topic,,needs_topic_mid
+GT100,"Return on investment",topic,,needs_topic_mid
+GT101,"Investment fund",topic,,needs_topic_mid
+GT102,"Job interview",topic,,needs_topic_mid
+GT103,"economic crisis",topic,,needs_topic_mid
+GT104,"Unemployment",topic,,needs_topic_mid
+GT105,"Unemployment insurance in Japan",topic,,needs_topic_mid
+GT106,"Natural rate of unemployment",topic,,needs_topic_mid
+GT107,"Financial crisis",topic,,needs_topic_mid
+GT108,"Financial crisis of 2007–2008",topic,,needs_topic_mid
+GT109,"1997 Asian financial crisis",topic,,needs_topic_mid
+GT110,"Government debt",topic,,needs_topic_mid
+GT111,"National debt of the United States",topic,,needs_topic_mid
+GT112,"Bureau of the Fiscal Service",topic,,needs_topic_mid
+GT113,"Office Space",topic,,needs_topic_mid
+GT114,"Job Search",topic,,needs_topic_mid
+GT115,"Job",topic,,needs_topic_mid
+GT116,"Temporary Solutions",topic,,needs_topic_mid
+GT117,"United States housing bubble",topic,,needs_topic_mid
+GT118,"Housing in Israel",topic,,needs_topic_mid
+GT119,"Capital Returns: Investing Through the Capital Cycle: A Money Manager’s Reports 2002-15",topic,,needs_topic_mid
+GT120,"The Poor Had No Lawyers: Who Owns Scotland and How They Got it",topic,,needs_topic_mid
+GT121,"House price index",topic,,needs_topic_mid
+GT122,"Case–Shiller index",topic,,needs_topic_mid
+GT123,"Mortgage loan",topic,,needs_topic_mid
+GT124,"Mortgage law",topic,,needs_topic_mid
+GT125,"Mortgage calculator",topic,,needs_topic_mid
+GT126,"Fixed-rate mortgage",topic,,needs_topic_mid
+GT127,"Crisis 1",topic,,needs_topic_mid
+GT128,"Crisis 2",topic,,needs_topic_mid
+GT129,"Crisis hotline",topic,,needs_topic_mid
+GT130,"Loan",topic,,needs_topic_mid
+GT131,"loan",topic,,needs_topic_mid
+GT132,"Loanword",topic,,needs_topic_mid
+GT133,"Interest",topic,,needs_topic_mid
+GT134,"Interest rate",topic,,needs_topic_mid
+GT135,"Student loan",topic,,needs_topic_mid
+GT136,"Student Loan Fund",topic,,needs_topic_mid
+GT137,"Affordable Housing 2",topic,,needs_topic_mid
+GT138,"Affordable Housing 1",topic,,needs_topic_mid
+GT139,"Recession",topic,,needs_topic_mid
+GT140,"Gingival recession",topic,,needs_topic_mid
+GT141,"Coronavirus recession",topic,,needs_topic_mid
+GT142,"Global recession",topic,,needs_topic_mid
+GT143,"Stock market crash",topic,,needs_topic_mid
+GT144,"Force",topic,,needs_topic_mid
+GT145,"Strength training",topic,,needs_topic_mid
+GT146,"Bankruptcy.1",topic,,needs_topic_mid
+GT147,"Online banking",topic,,needs_topic_mid
+GT148,"Personal bankruptcy",topic,,needs_topic_mid
+GT149,"Chapter 7, Title 11, United States Code",topic,,needs_topic_mid
+GT150,"Bankruptcy proceedings",topic,,needs_topic_mid
+GT151,"Export",topic,,needs_topic_mid
+GT152,"commercial building",topic,,needs_topic_mid
+GT153,"Baggage",topic,,needs_topic_mid
+GT154,"Hand luggage",topic,,needs_topic_mid
+GT155,"Bag tag",topic,,needs_topic_mid
+GT156,"Luggage carrier",topic,,needs_topic_mid
+GT157,"Mergers, Acquisitions, and Other Restructuring Activities: An Integrated Approach to Process, Tools, Cases, and Solutions",topic,,needs_topic_mid
+GT158,"Foreclosure",topic,,needs_topic_mid
+GT159,"Deed in lieu of foreclosure",topic,,needs_topic_mid
+GT160,"Abandoned pets",topic,,needs_topic_mid
+GT161,"2010 United States foreclosure crisis",topic,,needs_topic_mid

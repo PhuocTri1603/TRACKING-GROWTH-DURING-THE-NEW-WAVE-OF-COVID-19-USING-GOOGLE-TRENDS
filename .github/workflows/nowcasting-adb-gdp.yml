@@ -1,0 +1,54 @@
+name: Nowcasting ADB GDP
+on:
+  workflow_dispatch:
+  push:
+    branches: [nowcasting/data-pipeline]
+    paths:
+      - '.github/workflows/nowcasting-adb-gdp.yml'
+      - 'nowcasting/pipeline/collect_gdp_adb.py'
+      - 'nowcasting/data/raw/adb/**'
+jobs:
+  adb:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r nowcasting/requirements.txt
+      - name: Restore previous ARIC responses
+        uses: actions/download-artifact@v4
+        with:
+          name: adb-gdp
+          run-id: 48644205992
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nowcasting/output/adb_gdp/
+      - name: Restore durable checkpoint
+        run: |
+          if [ -d nowcasting/data/adb/raw ]; then
+            cp -a nowcasting/data/adb/raw/. nowcasting/output/adb_gdp/raw/
+          fi
+      - run: |
+          if [ -f nowcasting/data/raw/adb/gdp_yoy.csv ]; then
+            python nowcasting/pipeline/collect_gdp_adb.py --aric-csv nowcasting/data/raw/adb/gdp_yoy.csv
+          else
+            python nowcasting/pipeline/collect_gdp_adb.py
+          fi
+      - name: Persist GDP checkpoint
+        if: always()
+        run: |
+          mkdir -p nowcasting/data/adb
+          cp -a nowcasting/output/adb_gdp/. nowcasting/data/adb/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add nowcasting/data/adb
+          git diff --cached --quiet || (git commit -m "Persist ADB GDP collection checkpoint" && git push origin HEAD:nowcasting/data-pipeline)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: adb-gdp
+          path: nowcasting/output/adb_gdp/

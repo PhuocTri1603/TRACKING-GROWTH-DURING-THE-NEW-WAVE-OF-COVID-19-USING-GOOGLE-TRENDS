@@ -1,0 +1,79 @@
+name: Nowcasting Rolling Country Update
+on:
+  workflow_dispatch:
+    inputs:
+      weekday:
+        description: 'Group 1–7 (blank = Vietnam local weekday)'
+        required: false
+        type: string
+  schedule:
+    - cron: '23 1 * * *'
+concurrency:
+  group: nowcasting-trends-all
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  collect:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r nowcasting/requirements.txt
+      - name: Collect and checkpoint
+        shell: bash
+        env:
+          GROUP_DAY: ${{ inputs.weekday }}
+        run: |
+          mkdir -p nowcasting/output
+          cp -a nowcasting/data/checkpoint/. nowcasting/output/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          export TZ=Asia/Ho_Chi_Minh
+          GROUP_DAY="${GROUP_DAY:-$(date +%u)}"
+          export GROUP_DAY
+          [[ "$GROUP_DAY" =~ ^[1-7]$ ]] || exit 2
+          limited=0
+          batches=0
+          while read -r geo freq; do
+              
+              dir="nowcasting/output/raw/$geo"
+              if [ "$freq" = weekly ]; then dir="$dir/weekly"; fi
+              rc=0
+              timeout 20m python nowcasting/pipeline/collect_batch.py --geo "$geo" --frequency "$freq" --limit 25 --topic-batch 1 --allow-candidates --refresh || rc=$?
+              batches=$((batches+1))
+              cp -a nowcasting/output/raw/. nowcasting/data/checkpoint/raw/
+              git add nowcasting/data/checkpoint/raw
+              git diff --cached --quiet || (git commit -m "Checkpoint Trends $geo $freq" && git push origin HEAD:${GITHUB_REF_NAME}) || exit 1
+              if [ "$rc" = 75 ]; then limited=1; break; fi
+              if [ "$rc" != 0 ]; then echo "::warning::Collector exit $rc for $geo $freq"; fi
+              if [ "$batches" -ge 2 ]; then break; fi
+          done < <(python -c 'import os,pandas as p; d=p.read_csv("nowcasting/data/processed/trends_coverage.csv"); c=p.read_csv("nowcasting/config/country_groups.csv"); d=d[d.countries.isin(c.loc[c.weekday.eq(int(os.environ["GROUP_DAY"])),"geo"])]; d["present"]=d.observations.gt(0); g=d.groupby(["countries","frequency"]).present.sum().sort_values(); print(*(" ".join(k) for k in g.index),sep=chr(10))')
+          if [ "$limited" = 1 ]; then echo "::warning::Rate limited; checkpoint saved; resume after cooldown"; fi
+      - name: Prepare panel
+        if: always()
+        run: |
+          python nowcasting/collection/prepare_panel.py
+          git add nowcasting/data/processed
+          git diff --cached --quiet || (git commit -m "Update quarterly GDP Trends panel" && git push origin HEAD:${GITHUB_REF_NAME})
+      - name: Report coverage
+        if: always()
+        run: |
+          python - <<'PY'
+          import pandas as pd
+          d=pd.read_csv("nowcasting/data/processed/trends_coverage.csv")
+          n=int((d.observations>0).sum())
+          print(f"Coverage {n}/{len(d)}")
+          if n!=7084:
+              print("Collection incomplete; checkpoint retained")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: trends-coverage
+          path: nowcasting/data/processed/

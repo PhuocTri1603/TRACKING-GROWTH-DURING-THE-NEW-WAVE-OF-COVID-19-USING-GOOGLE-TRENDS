@@ -1,0 +1,66 @@
+name: Nowcasting collection 1.2.2
+on:
+  workflow_dispatch:
+  push:
+    branches: [nowcasting/data-pipeline]
+    paths: ['.github/workflows/nowcasting-collection.yml']
+jobs:
+  trends:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r nowcasting/requirements.txt
+      - name: Restore durable checkpoint
+        run: |
+          mkdir -p nowcasting/output
+          if [ -d nowcasting/data/checkpoint ]; then cp -a nowcasting/data/checkpoint/. nowcasting/output/; fi
+      - name: Restore previous run if available
+        if: ${{ hashFiles('nowcasting/data/checkpoint/registry/features_candidates.csv') == '' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: nowcasting-vn-collection
+          run-id: 48514073233
+          github-token: ${{ github.token }}
+          path: nowcasting/output
+        continue-on-error: true
+      - run: python nowcasting/pipeline/resolve_features.py
+      - run: python nowcasting/pipeline/reconcile_features.py
+      - run: python nowcasting/pipeline/collect_batch.py --geo VN --limit 161 --allow-candidates
+      - run: python nowcasting/pipeline/collect_batch.py --geo VN --limit 161 --frequency weekly --allow-candidates
+        if: ${{ !cancelled() }}
+      - name: Persist checkpoint
+        if: ${{ always() }}
+        run: |
+          mkdir -p nowcasting/data/checkpoint
+          cp -a nowcasting/output/. nowcasting/data/checkpoint/
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add nowcasting/data/checkpoint
+          if ! git diff --cached --quiet; then git commit -m 'data: persist VN collection checkpoint'; git push origin HEAD:nowcasting/data-pipeline; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nowcasting-vn-collection
+          path: nowcasting/output/
+  gdp:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r nowcasting/requirements.txt
+      - run: python nowcasting/pipeline/collect_gdp_oecd.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nowcasting-gdp-collection
+          path: nowcasting/output/
