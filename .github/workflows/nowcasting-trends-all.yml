@@ -28,12 +28,13 @@ jobs:
       - run: pip install -r nowcasting/requirements.txt
       - name: Collect and checkpoint
         shell: bash
+        env:
+          GROUP_DAY: ${{ inputs.weekday }}
         run: |
           mkdir -p nowcasting/output
           cp -a nowcasting/data/checkpoint/. nowcasting/output/
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          export GROUP_DAY="${{ inputs.weekday }}"
           export TZ=Asia/Ho_Chi_Minh
           GROUP_DAY="${GROUP_DAY:-$(date +%u)}"
           export GROUP_DAY
@@ -63,7 +64,7 @@ jobs:
           python nowcasting/collection/prepare_panel.py
           git add nowcasting/data/processed
           git diff --cached --quiet || (git commit -m "Update quarterly GDP Trends panel" && git push origin HEAD:nowcasting/data-pipeline)
-      - name: Report coverage gate
+      - name: Report coverage
         if: always()
         run: |
           python - <<'PY'
