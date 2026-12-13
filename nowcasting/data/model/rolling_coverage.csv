@@ -5,8 +5,8 @@ AM,weekly,134
 AU,quarterly,134
 AU,monthly,134
 AU,weekly,137
-AZ,quarterly,121
-AZ,monthly,121
+AZ,quarterly,125
+AZ,monthly,125
 AZ,weekly,133
 BN,quarterly,122
 BN,monthly,122
@@ -16,7 +16,7 @@ CN,monthly,131
 CN,weekly,136
 GE,quarterly,127
 GE,monthly,127
-GE,weekly,0
+GE,weekly,20
 HK,quarterly,39
 HK,monthly,39
 HK,weekly,6
