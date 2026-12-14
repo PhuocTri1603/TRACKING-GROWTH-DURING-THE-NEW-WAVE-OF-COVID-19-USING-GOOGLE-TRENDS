@@ -20,9 +20,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install pandas==2.2.3 numpy==1.26.4 scikit-learn==1.5.2 joblib==1.4.2 statsmodels==0.14.4
+      - run: pip install pandas==2.2.3 numpy==1.26.4 scikit-learn==1.5.2 joblib==1.4.2 statsmodels==0.14.4 scipy==1.13.1
+      - run: python -c "import statsmodels.formula.api; from statsmodels.stats.multitest import multipletests"
       - run: python nowcasting/research/continuous_did.py
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: continuous-did-results
           path: continuous-did-results/
