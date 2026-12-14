@@ -39,11 +39,12 @@ n["date"]=pd.to_datetime(n.date)
 rows=[]
 for geo,code in codes.items():
     if geo=="VN":
-        # No 2024 VN-reporter record in UN Comtrade preview.
+        # UN Comtrade 2024 VN preview absent. NSO official yearbook bilateral data:
+        # https://www.nso.gov.vn/wp-content/uploads/2026/01/NG-TONG-CUC-2024_OKIN_Final.pdf
+        # US exports 119523.0 million USD, US imports 15102.0 million USD.
         # NSO 2024 official: https://www.nso.gov.vn/en/highlight/2025/02/socio-economic-situation-in-the-fourth-quarter-and-2024/
-        x,xt,mt=119.6e9,405.53e9,380.76e9
-        m=trade(842,704,"X")  # US export mirror for VN imports
-        source="VN_NSO_export_totals_US_mirror_import"
+        x,m,xt,mt=119.523e9,15.102e9,405.53e9,380.76e9
+        source="VN_NSO_official_2024_bilateral_and_totals"
     else:
         x,m,xt,mt=trade(code,842,"X"),trade(code,842,"M"),trade(code,0,"X"),trade(code,0,"M")
         source="UN_Comtrade_reporter_2024"
