@@ -31,30 +31,28 @@ def trade(code,partner,flow):
         raise ValueError((code,partner,flow,rows))
     time.sleep(1)
     return float(rows[0]["primaryValue"])
-g=get("https://api.worldbank.org/v2/country/"+";".join(codes)+"/indicator/NY.GDP.MKTP.CD",dict(date=2024,format="json",per_page=100))
-(out/"worldbank-gdp.json").write_text(json.dumps(g))
-gdp={x["country"]["id"]:x["value"] for x in g[1]}
+# Freeze the validated 2024 trade snapshot; avoid live API rate limits and
+# prevent source revisions from silently changing published cluster memberships.
+# Provenance: GitHub Actions artifact 16716195536 (32 Comtrade records and WB GDP);
+# Viet Nam bilateral merchandise trade: NSO Statistical Yearbook 2024,
+# https://www.nso.gov.vn/wp-content/uploads/2026/01/NG-TONG-CUC-2024_OKIN_Final.pdf
+# Viet Nam 2024 total merchandise exports/imports:
+# https://www.nso.gov.vn/en/highlight/2025/02/socio-economic-situation-in-the-fourth-quarter-and-2024/
+snapshot=pd.read_csv("nowcasting/research/trade_2024_snapshot.csv")
+assert len(snapshot)==9 and set(snapshot.country)==set(codes) and snapshot.country.is_unique
 n=pd.read_csv("nowcasting/data/model/nowcasts.csv")
 n["date"]=pd.to_datetime(n.date)
 rows=[]
-for geo,code in codes.items():
-    if geo=="VN":
-        # UN Comtrade 2024 VN preview absent. NSO official yearbook bilateral data:
-        # https://www.nso.gov.vn/wp-content/uploads/2026/01/NG-TONG-CUC-2024_OKIN_Final.pdf
-        # US exports 119523.0 million USD, US imports 15102.0 million USD.
-        # NSO 2024 official: https://www.nso.gov.vn/en/highlight/2025/02/socio-economic-situation-in-the-fourth-quarter-and-2024/
-        x,m,xt,mt=119.523e9,15.102e9,405.53e9,380.76e9
-        source="VN_NSO_official_2024_bilateral_and_totals"
-    else:
-        x,m,xt,mt=trade(code,842,"X"),trade(code,842,"M"),trade(code,0,"X"),trade(code,0,"M")
-        source="UN_Comtrade_reporter_2024"
-    assert 0<=x<=xt and 0<=m<=mt and gdp[geo]>0
+for row in snapshot.itertuples(index=False):
+    geo=row.country
+    x,m,xt,mt,gdp=row.export_us,row.import_us,row.export_world,row.import_world,row.gdp_usd
+    assert 0<x<=xt and 0<m<=mt and gdp>0,(geo,x,m,xt,mt,gdp)
     def mean(freq,start,end,count):
         a=n[(n.countries==geo)&(n.frequency==freq)&n.date.between(start,end)]
         assert len(a)==count and a.date.nunique()==count and a.nowcast.notna().all(),(geo,freq,start,len(a))
         return a.nowcast.mean()
     pre=mean("weekly","2025-01-05","2025-03-23",12)
-    rows.append(dict(country=geo,source=source,export_us=x,import_us=m,export_world=xt,import_world=mt,gdp_usd=gdp[geo],export_share=100*x/xt,import_share=100*m/mt,export_gdp=100*x/gdp[geo],delta4=mean("weekly","2025-04-06","2025-04-27",4)-pre,delta12=mean("weekly","2025-04-06","2025-06-22",12)-pre,delta_month=mean("monthly","2025-04-01","2025-06-01",3)-mean("monthly","2025-01-01","2025-03-01",3)))
+    rows.append(dict(country=geo,source=row.source,export_us=x,import_us=m,export_world=xt,import_world=mt,gdp_usd=gdp,export_share=100*x/xt,import_share=100*m/mt,export_gdp=100*x/gdp,delta4=mean("weekly","2025-04-06","2025-04-27",4)-pre,delta12=mean("weekly","2025-04-06","2025-06-22",12)-pre,delta_month=mean("monthly","2025-04-01","2025-06-01",3)-mean("monthly","2025-01-01","2025-03-01",3)))
 d=pd.DataFrame(rows).set_index("country")
 d.to_csv(out/"exposure_response.csv")
 print(d.round(4).to_string())
