@@ -1,0 +1,25 @@
+name: Trade Exposure Clustering
+on:
+  push:
+    branches: [research/tariff-shock-2025-vn-cn]
+    paths:
+      - 'nowcasting/research/trade_clusters.py'
+      - '.github/workflows/trade-clusters.yml'
+permissions:
+  contents: read
+jobs:
+  cluster:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests==2.32.5 pandas==2.2.3 numpy==1.26.4 scipy==1.13.1 scikit-learn==1.5.2 matplotlib==3.9.4
+      - run: python nowcasting/research/trade_clusters.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: trade-cluster-results
+          path: trade-cluster-results/
