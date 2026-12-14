@@ -1,0 +1,28 @@
+name: Dynamic SHAP Event Study
+on:
+  push:
+    branches: [research/tariff-shock-2025-vn-cn]
+    paths:
+      - 'nowcasting/research/dynamic_tariff_shap.py'
+      - '.github/workflows/dynamic-tariff-shap.yml'
+permissions:
+  contents: read
+jobs:
+  dynamic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pandas==2.2.3 numpy==1.26.4 scikit-learn==1.5.2 joblib==1.4.2 matplotlib==3.9.4
+      - run: python nowcasting/research/dynamic_tariff_shap.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dynamic-shap-event-study
+          path: dynamic-results/
