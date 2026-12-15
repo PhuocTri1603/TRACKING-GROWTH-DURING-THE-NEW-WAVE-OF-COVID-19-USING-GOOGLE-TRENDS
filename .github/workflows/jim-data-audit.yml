@@ -1,0 +1,30 @@
+name: JIM-1 and JIM-2 Data Audit
+on:
+  push:
+    branches: [research/jim-data-audit]
+    paths: ['nowcasting/research/jim/**', '.github/workflows/jim-data-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    strategy:
+      fail-fast: false
+      matrix:
+        phase: [oecd, registry]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      SEC_IDENTITY: ${{ vars.SEC_IDENTITY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pandas==2.2.3 numpy==1.26.4 scipy==1.13.1 requests==2.32.5 yfinance==0.2.65 pycountry==24.6.1
+      - run: python nowcasting/research/jim/audit.py ${{ matrix.phase }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: jim-${{ matrix.phase }}-audit
+          path: jim-audit-results/
