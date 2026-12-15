@@ -1,0 +1,39 @@
+name: JIM historical MNE panel
+on:
+  push:
+    branches: [research/jim-data-audit]
+    paths: ['.github/workflows/jim-panel.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      SEC_IDENTITY: ${{ vars.SEC_IDENTITY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: jim-oecd-audit
+          run-id: 49487260087
+          github-token: ${{ github.token }}
+          path: jim-audit-results
+      - uses: actions/download-artifact@v4
+        with:
+          name: jim-registry-audit
+          run-id: 49487260087
+          github-token: ${{ github.token }}
+          path: jim-audit-results
+      - run: pip install pandas==2.2.3 numpy==1.26.4 scipy==1.13.1 yfinance==0.2.65 requests==2.32.5 pycountry==24.6.1 statsmodels==0.14.4 edgartools
+      - run: python nowcasting/research/jim/panel.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: jim-historical-panel
+          path: jim-panel-results/
