@@ -1,0 +1,8 @@
+event,date,type,date_status,source
+controls_2023,2023-10-23,restriction,effective_notice,https://s201.q4cdn.com/141608511/files/doc_financials/2025/annual/NVIDIA-2025-Annual-Report.pdf
+diffusion_2025,2025-01-15,restriction,publication,https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/nvda-20250126.htm
+deepseek_2025,2025-01-20,innovation,provisional_release_date,https://github.com/deepseek-ai/DeepSeek-R1
+tariff_2025,2025-04-02,benchmark,announcement,https://www.federalregister.gov/executive-order/14257
+h20_2025,2025-04-15,restriction,provisional_public_disclosure,https://www.sec.gov/Archives/edgar/data/1045810/000104581025000192/filename1.htm
+h20_relax_2025,2025-07-14,relaxation,provisional_announcement,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+h200_2026,2026-02-01,relaxation,month_only_proxy_not_exact,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
