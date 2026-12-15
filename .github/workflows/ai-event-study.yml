@@ -1,0 +1,28 @@
+name: AI Competition Event Study
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/tariff-shock-2025-vn-cn]
+    paths: ['nowcasting/research/ai_event_study.py', 'nowcasting/research/ai_events.csv', '.github/workflows/ai-event-study.yml']
+permissions:
+  contents: read
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pandas==2.2.3 numpy==1.26.4 scipy==1.13.1 scikit-learn==1.5.2 joblib==1.4.2
+      - run: python nowcasting/research/ai_event_study.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ai-event-study
+          path: ai-event-results/
