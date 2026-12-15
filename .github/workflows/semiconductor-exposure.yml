@@ -1,0 +1,24 @@
+name: Semiconductor Exposure
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/tariff-shock-2025-vn-cn]
+    paths: ['nowcasting/research/semiconductor_exposure.py', '.github/workflows/semiconductor-exposure.yml']
+permissions:
+  contents: read
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pandas==2.2.3 numpy==1.26.4 requests==2.32.5
+      - run: python nowcasting/research/semiconductor_exposure.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: semiconductor-exposure
+          path: semiconductor-exposure-results/
