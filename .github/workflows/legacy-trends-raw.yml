@@ -1,6 +1,11 @@
 name: Legacy Trends Raw Collection
 on:
   workflow_dispatch:
+    inputs:
+      frequency:
+        type: choice
+        options: [monthly, weekly]
+        default: monthly
   push:
     branches: [refactor/legacy-trends-collector]
     paths: ['.github/workflows/legacy-trends-raw.yml']
@@ -21,17 +26,22 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install -r nowcasting/requirements.txt
-      - name: Collect original topics
+      - name: Audit ANN mapping
+        run: python nowcasting/pipeline/audit_legacy_mapping.py
+      - name: Collect original topics and categories
+        env:
+          FREQUENCY: ${{ inputs.frequency }}
         run: |
           export TZ=Asia/Ho_Chi_Minh
           rc=0
-          timeout 300m python nowcasting/pipeline/collect_legacy_raw.py --weekday "$(date +%u)" || rc=$?
+          timeout 300m python nowcasting/pipeline/collect_legacy_raw.py --weekday "$(date +%u)" --frequency "${FREQUENCY:-weekly}" || rc=$?
           if [ "$rc" = 75 ]; then echo "::warning::Google rate limit"; elif [ "$rc" != 0 ]; then exit "$rc"; fi
       - name: Save raw snapshots
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f nowcasting/data/legacy_mapping_audit.csv
           if [ -d nowcasting/data/legacy_raw ]; then
             git add -f nowcasting/data/legacy_raw
             git diff --cached --quiet || (git commit -m "Archive legacy Trends snapshots" && git push origin HEAD:${GITHUB_REF_NAME})
