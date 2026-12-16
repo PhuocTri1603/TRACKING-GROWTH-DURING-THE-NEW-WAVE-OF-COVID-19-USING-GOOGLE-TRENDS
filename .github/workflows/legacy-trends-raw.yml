@@ -6,11 +6,8 @@ on:
         type: choice
         options: [monthly, weekly]
         default: monthly
-  push:
-    branches: [refactor/legacy-trends-collector]
-    paths: ['.github/workflows/legacy-trends-raw.yml']
   schedule:
-    - cron: '23 1 * * *'
+    - cron: '23 5 * * *'
 permissions:
   contents: write
 concurrency:
@@ -33,6 +30,9 @@ jobs:
           FREQUENCY: ${{ inputs.frequency }}
         run: |
           export TZ=Asia/Ho_Chi_Minh
+          if [ -z "$FREQUENCY" ]; then
+            if [ -f nowcasting/data/legacy_raw/resume/weekly.json ]; then FREQUENCY=weekly; elif [ -f nowcasting/data/legacy_raw/resume/monthly.json ]; then FREQUENCY=monthly; elif [ "$(date +%u)" = 7 ]; then FREQUENCY=monthly; else FREQUENCY=weekly; fi
+          fi
           rc=0
           timeout 300m python nowcasting/pipeline/collect_legacy_raw.py --weekday "$(date +%u)" --frequency "${FREQUENCY:-weekly}" || rc=$?
           if [ "$rc" = 75 ]; then echo "::warning::Partial collection; resume in a later run"; exit 75; elif [ "$rc" != 0 ]; then exit "$rc"; fi
@@ -44,5 +44,5 @@ jobs:
           git add -f nowcasting/data/legacy_mapping_audit.csv nowcasting/data/legacy_mapping_pending.csv
           if [ -d nowcasting/data/legacy_raw ]; then
             git add -f nowcasting/data/legacy_raw
-            git diff --cached --quiet || (git commit -m "Archive legacy Trends snapshots" && git push origin HEAD:${GITHUB_REF_NAME})
+            git diff --cached --quiet || (git commit -m "Archive legacy Trends snapshots" && git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin HEAD:${GITHUB_REF_NAME})
           fi
