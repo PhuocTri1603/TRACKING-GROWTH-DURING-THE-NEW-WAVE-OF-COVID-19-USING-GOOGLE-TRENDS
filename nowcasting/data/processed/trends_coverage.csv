@@ -6624,7 +6624,7 @@ TW,GT091,weekly,260,unique_candidate
 TW,GT092,monthly,0,unique_candidate
 TW,GT092,weekly,260,unique_candidate
 TW,GT093,monthly,0,unique_candidate
-TW,GT093,weekly,0,unique_candidate
+TW,GT093,weekly,260,unique_candidate
 TW,GT094,monthly,0,unique_candidate
 TW,GT094,weekly,260,unique_candidate
 TW,GT095,monthly,0,unique_candidate
@@ -6716,11 +6716,11 @@ TW,GT137,weekly,0,needs_review
 TW,GT138,monthly,0,needs_review
 TW,GT138,weekly,0,needs_review
 TW,GT139,monthly,0,unique_candidate
-TW,GT139,weekly,0,unique_candidate
+TW,GT139,weekly,260,unique_candidate
 TW,GT140,monthly,0,unique_candidate
-TW,GT140,weekly,0,unique_candidate
+TW,GT140,weekly,260,unique_candidate
 TW,GT141,monthly,0,unique_candidate
-TW,GT141,weekly,0,unique_candidate
+TW,GT141,weekly,260,unique_candidate
 TW,GT142,monthly,0,unique_candidate
 TW,GT142,weekly,0,unique_candidate
 TW,GT143,monthly,0,unique_candidate
