@@ -1,0 +1,38 @@
+name: Legacy Trends Raw Collection
+on:
+  workflow_dispatch:
+  push:
+    branches: [refactor/legacy-trends-collector]
+    paths: ['.github/workflows/legacy-trends-raw.yml']
+  schedule:
+    - cron: '23 1 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: legacy-trends-raw
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r nowcasting/requirements.txt
+      - name: Collect original topics
+        run: |
+          export TZ=Asia/Ho_Chi_Minh
+          rc=0
+          timeout 300m python nowcasting/pipeline/collect_legacy_raw.py --weekday "$(date +%u)" || rc=$?
+          if [ "$rc" = 75 ]; then echo "::warning::Google rate limit"; elif [ "$rc" != 0 ]; then exit "$rc"; fi
+      - name: Save raw snapshots
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -d nowcasting/data/legacy_raw ]; then
+            git add -f nowcasting/data/legacy_raw
+            git diff --cached --quiet || (git commit -m "Archive legacy Trends snapshots" && git push origin HEAD:${GITHUB_REF_NAME})
+          fi
