@@ -1,5 +1,8 @@
 name: Nowcasting Rolling Country Update
 on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/nowcasting-trends-all.yml']
   workflow_dispatch:
     inputs:
       weekday:
@@ -39,21 +42,18 @@ jobs:
           export GROUP_DAY
           [[ "$GROUP_DAY" =~ ^[1-7]$ ]] || exit 2
           limited=0
-          batches=0
           while read -r geo freq; do
               
               dir="nowcasting/output/raw/$geo"
               if [ "$freq" = weekly ]; then dir="$dir/weekly"; fi
               rc=0
-              timeout 20m python nowcasting/pipeline/collect_batch.py --geo "$geo" --frequency "$freq" --limit 25 --topic-batch 1 --allow-candidates --refresh || rc=$?
-              batches=$((batches+1))
+              timeout 40m python nowcasting/pipeline/collect_batch.py --geo "$geo" --frequency "$freq" --limit 161 --topic-batch 1 --allow-candidates --refresh || rc=$?
               cp -a nowcasting/output/raw/. nowcasting/data/checkpoint/raw/
               git add nowcasting/data/checkpoint/raw
               git diff --cached --quiet || (git commit -m "Checkpoint Trends $geo $freq" && git push origin HEAD:${GITHUB_REF_NAME}) || exit 1
               if [ "$rc" = 75 ]; then limited=1; break; fi
               if [ "$rc" != 0 ]; then echo "::warning::Collector exit $rc for $geo $freq"; fi
-              if [ "$batches" -ge 2 ]; then break; fi
-          done < <(python -c 'import os,pandas as p; d=p.read_csv("nowcasting/data/processed/trends_coverage.csv"); c=p.read_csv("nowcasting/config/country_groups.csv"); d=d[d.countries.isin(c.loc[c.weekday.eq(int(os.environ["GROUP_DAY"])),"geo"])]; d["present"]=d.observations.gt(0); g=d.groupby(["countries","frequency"]).present.sum().sort_values(); print(*(" ".join(k) for k in g.index),sep=chr(10))')
+          done < <(python -c 'import os,pandas as p; d=p.read_csv("nowcasting/data/processed/trends_coverage.csv"); c=p.read_csv("nowcasting/config/country_groups.csv"); d=d[d.countries.isin(c.loc[c.weekday.eq(int(os.environ["GROUP_DAY"])),"geo"])]; d["present"]=d.observations.gt(0); g=d.groupby("countries").present.sum().sort_values(kind="stable"); print(*(f"{geo} {freq}" for geo in g.index for freq in ("weekly","monthly")),sep=chr(10))')
           if [ "$limited" = 1 ]; then echo "::warning::Rate limited; checkpoint saved; resume after cooldown"; fi
       - name: Refresh GDP on Sunday
         if: success() && github.ref_name == 'main'
