@@ -14,3 +14,11 @@ registry["mapping_evidence"] = registry.apply(lambda r: "category_candidate_not_
 out = root/"data/legacy_mapping_audit.csv"
 registry.to_csv(out,index=False)
 print(registry.mapping_evidence.value_counts().to_string())
+
+# Preserve proposed IDs separately; order alone is not semantic verification.
+registry["proposed_query_id"] = registry.query_id
+mask = registry.query_type.eq("topic")
+registry.loc[mask, "proposed_query_id"] = registry.loc[mask, "original_order_mid"]
+registry["production_verified"] = False
+registry.to_csv(out,index=False)
+registry.loc[registry.mapping_evidence.eq("original_order_only_unverified")].to_csv(root/"data/legacy_mapping_pending.csv",index=False)
