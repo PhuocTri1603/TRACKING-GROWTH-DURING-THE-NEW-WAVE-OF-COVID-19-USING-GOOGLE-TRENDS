@@ -20,20 +20,41 @@ timeframe = "all" if args.frequency == "monthly" else f"{today - dt.timedelta(da
 groups = pd.read_csv("nowcasting/config/country_groups.csv")
 countries = groups.loc[groups.weekday.eq(args.weekday), "geo"]
 root = Path("nowcasting/data/legacy_raw")
+# Persist the full pending plan, including its original timeframe.
+state_path = root / "resume" / (args.frequency + ".json")
+state_path.parent.mkdir(parents=True, exist_ok=True)
+def save_state(state):
+    tmp = state_path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(state, indent=2))
+    tmp.replace(state_path)
+if state_path.exists():
+    state = json.loads(state_path.read_text())
+else:
+    state = {"timeframe": timeframe, "pending": [[c, k, i] for c in countries for k, i in queries],
+             "completed": 0, "empty": 0, "errors": 0}
+    save_state(state)
 stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
 pytrends = TrendReq(hl="en-US", tz=360)
-for c in countries:
-    for kind, i in queries:
-        folder = root / c / args.frequency / kind / i.strip("/").replace("/", "_")
-        folder.mkdir(parents=True, exist_ok=True)
-        try:
-            pytrends.build_payload([i] if kind == "topic" else [""], timeframe=timeframe, geo=c, cat=0 if kind == "topic" else int(i), gprop="")
-            results = pytrends.interest_over_time()
-            results.to_csv(folder / (stamp + ".csv"))
-            print(c, args.frequency, kind, i, len(results), flush=True)
-        except Exception as exc:
-            (folder / (stamp + ".error.json")).write_text(json.dumps({"mid": i, "geo": c, "error": str(exc)}))
-            if "429" in str(exc):
-                print("Rate limited; stop and retain raw archive", flush=True)
-                raise SystemExit(75)
-            continue
+print("Resume pending:", len(state["pending"]), flush=True)
+while state["pending"]:
+    c, kind, i = state["pending"][0]
+    folder = root / c / args.frequency / kind / i.strip("/").replace("/", "_")
+    folder.mkdir(parents=True, exist_ok=True)
+    try:
+        pytrends.build_payload([i] if kind == "topic" else [""], timeframe=state["timeframe"], geo=c, cat=0 if kind == "topic" else int(i), gprop="")
+        results = pytrends.interest_over_time()
+        results.to_csv(folder / (stamp + ".csv"))
+        state["completed"] += 1
+        state["empty"] += int(results.empty)
+        print(c, args.frequency, kind, i, len(results), flush=True)
+    except Exception as exc:
+        (folder / (stamp + ".error.json")).write_text(json.dumps({"query_id": i, "geo": c, "error": str(exc)}))
+        if "429" in str(exc):
+            save_state(state)
+            print("Rate limited; pending:", len(state["pending"]), flush=True)
+            raise SystemExit(75)
+        state["errors"] += 1
+    state["pending"].pop(0)
+    save_state(state)
+print("Plan finished:", state, flush=True)
+state_path.unlink()
