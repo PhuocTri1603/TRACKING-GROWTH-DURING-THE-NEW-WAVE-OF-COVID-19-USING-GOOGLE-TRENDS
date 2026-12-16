@@ -1,162 +1,162 @@
-feature_id,legacy_name,query_type,query_id,status,ann_column_match,original_order_mid,mapping_evidence
-GT001,Events & Listings,category,569,unique_candidate,True,,category_candidate_not_historical
-GT002,Business Services,category,329,unique_candidate,True,,category_candidate_not_historical
-GT003,Entertainment Industry,category,612,unique_candidate,True,,category_candidate_not_historical
-GT004,Performing Arts,category,23,unique_candidate,True,,category_candidate_not_historical
-GT005,Recruitment & Staffing,category,330,unique_candidate,True,,category_candidate_not_historical
-GT006,Internet & Telecom,category,13,unique_candidate,True,,category_candidate_not_historical
-GT007,Autos & Vehicles,category,47,unique_candidate,True,,category_candidate_not_historical
-GT008,Office Supplies,category,95,unique_candidate,True,,category_candidate_not_historical
-GT009,Programming,category,31,unique_candidate,True,,category_candidate_not_historical
-GT010,Vehicle Brands,category,815,unique_candidate,True,,category_candidate_not_historical
-GT011,Bankruptcy,category,423,unique_candidate,True,,category_candidate_not_historical
-GT012,Finance,category,7,unique_candidate,True,,category_candidate_not_historical
-GT013,Vehicle Licensing & Registration,category,170,unique_candidate,True,,category_candidate_not_historical
-GT014,Credit & Lending,category,279,unique_candidate,True,,category_candidate_not_historical
-GT015,Insurance,category,38,unique_candidate,True,,category_candidate_not_historical
-GT016,Health Insurance,category,249,unique_candidate,True,,category_candidate_not_historical
-GT017,Commercial Lending,category,1160,unique_candidate,True,,category_candidate_not_historical
-GT018,Real Estate,category,29,unique_candidate,True,,category_candidate_not_historical
-GT019,Food & Drink,category,71,unique_candidate,True,,category_candidate_not_historical
-GT020,College Financing,category,813,unique_candidate,True,,category_candidate_not_historical
-GT021,Legal Services,category,969,unique_candidate,True,,category_candidate_not_historical
-GT022,Restaurants,category,276,unique_candidate,True,,category_candidate_not_historical
-GT023,Home Financing,category,466,unique_candidate,True,,category_candidate_not_historical
-GT024,Architecture,category,477,unique_candidate,True,,category_candidate_not_historical
-GT025,Doctors' Offices,category,634,unique_candidate,True,,category_candidate_not_historical
-GT026,Auto Financing,category,468,unique_candidate,True,,category_candidate_not_historical
-GT027,Advertising & Marketing,category,25,unique_candidate,True,,category_candidate_not_historical
-GT028,Hospitals & Treatment Centers,category,250,unique_candidate,True,,category_candidate_not_historical
-GT029,Agriculture & Forestry,category,46,unique_candidate,True,,category_candidate_not_historical
-GT030,Veterinarians,category,380,unique_candidate,True,,category_candidate_not_historical
-GT031,Emergency Services,category,168,unique_candidate,True,,category_candidate_not_historical
-GT032,Forestry,category,750,unique_candidate,True,,category_candidate_not_historical
-GT033,Mental Health,category,437,unique_candidate,True,,category_candidate_not_historical
-GT034,Aquaculture,category,747,unique_candidate,True,,category_candidate_not_historical
-GT035,Travel Agencies & Services,category,1010,unique_candidate,True,,category_candidate_not_historical
-GT036,Home & Garden,category,11,unique_candidate,True,,category_candidate_not_historical
-GT037,Grocery & Food Retailers,category,121,unique_candidate,True,,category_candidate_not_historical
-GT038,Fire & Security Services,category,726,unique_candidate,True,,category_candidate_not_historical
-GT039,Tobacco Products,category,123,unique_candidate,True,,category_candidate_not_historical
-GT040,Government,category,76,unique_candidate,True,,category_candidate_not_historical
-GT041,Real Estate Agencies,category,96,unique_candidate,True,,category_candidate_not_historical
-GT042,Footwear,category,697,unique_candidate,True,,category_candidate_not_historical
-GT043,Education,category,74,unique_candidate,True,,category_candidate_not_historical
-GT044,Shopping,category,18,unique_candidate,True,,category_candidate_not_historical
-GT045,Medical Facilities & Services,category,256,unique_candidate,True,,category_candidate_not_historical
-GT046,Travel,category,67,unique_candidate,True,,category_candidate_not_historical
-GT047,Printing & Publishing,category,1176,unique_candidate,True,,category_candidate_not_historical
-GT048,Social Services,category,508,unique_candidate,True,,category_candidate_not_historical
-GT049,Hotels & Accommodations,category,179,unique_candidate,True,,category_candidate_not_historical
-GT050,Fuel Economy & Gas Prices,category,1268,unique_candidate,True,,category_candidate_not_historical
-GT051,Computers & Electronics,category,5,unique_candidate,True,,category_candidate_not_historical
-GT052,Chemicals Industry,category,288,unique_candidate,True,,category_candidate_not_historical
-GT053,Sports,category,20,unique_candidate,True,,category_candidate_not_historical
-GT054,Apparel,category,68,unique_candidate,True,,category_candidate_not_historical
-GT055,Pharmacy,category,248,unique_candidate,True,,category_candidate_not_historical
-GT056,Professional & Trade Associations,category,1199,unique_candidate,True,,category_candidate_not_historical
-GT057,Consumer Electronics,category,78,unique_candidate,True,,category_candidate_not_historical
-GT058,Computer Hardware,category,30,unique_candidate,True,,category_candidate_not_historical
-GT059,Luxury Goods,category,696,unique_candidate,True,,category_candidate_not_historical
-GT060,Industrial Materials & Equipment,category,287,unique_candidate,True,,category_candidate_not_historical
-GT061,Unwanted Body & Facial Hair Remova,category,144,unique_candidate,True,,category_candidate_not_historical
-GT062,Agricultural Equipment,category,748,unique_candidate,True,,category_candidate_not_historical
-GT063,Boats & Watercraft,category,1140,unique_candidate,True,,category_candidate_not_historical
-GT064,Alcoholic Beverages,category,277,unique_candidate,True,,category_candidate_not_historical
-GT065,Construction & Maintenance,category,48,unique_candidate,True,,category_candidate_not_historical
-GT066,Retail Trade,category,841,unique_candidate,True,,category_candidate_not_historical
-GT067,Building Materials & Supplies,category,650,unique_candidate,True,,category_candidate_not_historical
-GT068,Pharmaceuticals & Biotech,category,255,unique_candidate,True,,category_candidate_not_historical
-GT069,Freight & Trucking,category,289,unique_candidate,True,,category_candidate_not_historical
-GT070,Civil Engineering,category,651,unique_candidate,True,,category_candidate_not_historical
-GT071,Transportation & Logistics,category,50,unique_candidate,True,,category_candidate_not_historical
-GT072,Maritime Transport,category,665,unique_candidate,True,,category_candidate_not_historical
-GT073,Construction Consulting & Contract,category,652,unique_candidate,True,,category_candidate_not_historical
-GT074,Distribution & Logistics,category,664,unique_candidate,True,,category_candidate_not_historical
-GT075,Aviation,category,662,unique_candidate,True,,category_candidate_not_historical
-GT076,Home Improvement,category,158,unique_candidate,True,,category_candidate_not_historical
-GT077,Jobs,category,60,unique_candidate,True,,category_candidate_not_historical
-GT078,Import & Export,category,354,unique_candidate,True,,category_candidate_not_historical
-GT079,Entertainment Media,category,1143,unique_candidate,True,,category_candidate_not_historical
-GT080,Developer Jobs,category,802,unique_candidate,True,,category_candidate_not_historical
-GT081,Rail Transport,category,666,unique_candidate,True,,category_candidate_not_historical
-GT082,Gifts & Special Event Items,category,70,unique_candidate,True,,category_candidate_not_historical
-GT083,Food Production,category,621,unique_candidate,True,,category_candidate_not_historical
-GT084,Mail & Package Delivery,category,1150,unique_candidate,True,,category_candidate_not_historical
-GT085,Home Appliances,category,271,unique_candidate,True,,category_candidate_not_historical
-GT086,Home Furnishings,category,270,unique_candidate,True,,category_candidate_not_historical
-GT087,Birthday,topic,/m/01kcnl,unique_candidate,True,/m/01kcnl,candidate_agrees_with_original_order
-GT088,Birthday card,topic,/g/11f15dfhh7,unique_candidate,True,/g/11f15dfhh7,candidate_agrees_with_original_order
-GT089,Employment agency,topic,/m/0d3fyv,unique_candidate,True,/m/0d3fyv,candidate_agrees_with_original_order
-GT090,Unemployment benefits,topic,/m/0218w7,unique_candidate,True,/m/0218w7,candidate_agrees_with_original_order
-GT091,Unemployment benefits in Texas,topic,/g/11jg4ldpyf,unique_candidate,True,/g/11jg4ldpyf,candidate_agrees_with_original_order
-GT092,Unemployment benefits in France,topic,/m/0jt7xwz,unique_candidate,True,/m/0jt7xwz,candidate_agrees_with_original_order
-GT093,"A World Without Work: Technology, Automation, and How We Should Respond",topic,/g/11fl1rz2wz,unique_candidate,True,/g/11fl1rz2wz,candidate_agrees_with_original_order
-GT094,Recruitment,topic,/m/03nw7w,unique_candidate,True,/m/03nw7w,candidate_agrees_with_original_order
-GT095,Military recruitment,topic,/m/08tqx8,unique_candidate,True,/m/08tqx8,candidate_agrees_with_original_order
-GT096,Recruitment advertising,topic,/g/121k2p3x,unique_candidate,True,/g/121k2p3x,candidate_agrees_with_original_order
-GT097,Civil service entrance examination,topic,/m/02p18sk,unique_candidate,True,/m/02p18sk,candidate_agrees_with_original_order
-GT098,Investment,topic,,request_failed,True,/m/0g_fl,original_order_only_unverified
-GT099,investment,topic,,request_failed,True,/g/11b63943yt,original_order_only_unverified
-GT100,Return on investment,topic,/m/0h3p28z,unique_candidate,True,/m/0h3p28z,candidate_agrees_with_original_order
-GT101,Investment fund,topic,/m/08nwn8,unique_candidate,True,/m/08nwn8,candidate_agrees_with_original_order
-GT102,Job interview,topic,/m/05y7_j,unique_candidate,True,/m/05y7_j,candidate_agrees_with_original_order
-GT103,economic crisis,topic,/g/1211cg58,unique_candidate,True,/g/1211cg58,candidate_agrees_with_original_order
-GT104,Unemployment,topic,/m/07s_c,unique_candidate,True,/m/07s_c,candidate_agrees_with_original_order
-GT105,Unemployment insurance in Japan,topic,/m/0k0pxrc,unique_candidate,True,/m/0k0pxrc,candidate_agrees_with_original_order
-GT106,Natural rate of unemployment,topic,/m/02p2c9s,unique_candidate,True,/m/02p2c9s,candidate_agrees_with_original_order
-GT107,Financial crisis,topic,/m/088p1q,unique_candidate,True,/m/088p1q,candidate_agrees_with_original_order
-GT108,Financial crisis of 2007–2008,topic,,needs_review,True,/m/05c4t6r,original_order_only_unverified
-GT109,1997 Asian financial crisis,topic,/m/01mxnf,unique_candidate,True,/m/01mxnf,candidate_agrees_with_original_order
-GT110,Government debt,topic,/m/033gpp,unique_candidate,True,/m/033gpp,candidate_agrees_with_original_order
-GT111,National debt of the United States,topic,/m/01vnp9,unique_candidate,True,/m/01vnp9,candidate_agrees_with_original_order
-GT112,Bureau of the Fiscal Service,topic,/g/11y3xss02q,unique_candidate,True,/g/1tdp5qx8,original_order_only_unverified
-GT113,Office Space,topic,,needs_review,True,/g/11b6c41qzv,original_order_only_unverified
-GT114,Job Search,topic,,needs_review,True,/g/1tj2fh73,original_order_only_unverified
-GT115,Job,topic,,needs_review,True,/m/04115t2,original_order_only_unverified
-GT116,Temporary Solutions,topic,/g/11b5ypr_nn,unique_candidate,True,/g/11b5ypr_nn,candidate_agrees_with_original_order
-GT117,United States housing bubble,topic,,needs_review,True,/m/0666d1,original_order_only_unverified
-GT118,Housing in Israel,topic,/m/09v3khf,unique_candidate,True,/m/09v3khf,candidate_agrees_with_original_order
-GT119,Capital Returns: Investing Through the Capital Cycle: A Money Manager’s Reports 2002-15,topic,,needs_review,True,/g/11bwpqw8vr,original_order_only_unverified
-GT120,The Poor Had No Lawyers: Who Owns Scotland and How They Got it,topic,,needs_review,True,/g/12bmrxgtx,original_order_only_unverified
-GT121,House price index,topic,/m/0gn3x3,unique_candidate,True,/m/0gn3x3,candidate_agrees_with_original_order
-GT122,Case–Shiller index,topic,/m/03gsy96,unique_candidate,True,/m/03gsy96,candidate_agrees_with_original_order
-GT123,Mortgage loan,topic,/m/0273t5w,unique_candidate,True,/m/0273t5w,candidate_agrees_with_original_order
-GT124,Mortgage law,topic,/m/01m123,unique_candidate,True,/m/01m123,candidate_agrees_with_original_order
-GT125,Mortgage calculator,topic,/m/0dfm1w,unique_candidate,True,/m/0dfm1w,candidate_agrees_with_original_order
-GT126,Fixed-rate mortgage,topic,/m/025tgfr,unique_candidate,True,/m/025tgfr,candidate_agrees_with_original_order
-GT127,Crisis 1,topic,,needs_review,True,/m/02gyy_,original_order_only_unverified
-GT128,Crisis 2,topic,,needs_review,True,/g/11c1wj020w,original_order_only_unverified
-GT129,Crisis hotline,topic,/m/03rfz7,unique_candidate,True,/m/03rfz7,candidate_agrees_with_original_order
-GT130,Loan,topic,/m/01dnzs,unique_candidate,True,/m/01dnzs,candidate_agrees_with_original_order
-GT131,loan,topic,,needs_review,True,/g/11h1sqgm4,original_order_only_unverified
-GT132,Loanword,topic,/m/0g8n5,unique_candidate,True,/m/0g8n5,candidate_agrees_with_original_order
-GT133,Interest,topic,,needs_review,True,/m/012qn2,original_order_only_unverified
-GT134,Interest rate,topic,/m/04n7dpf,unique_candidate,True,/m/04n7dpf,candidate_agrees_with_original_order
-GT135,Student loan,topic,/m/02crs_,unique_candidate,True,/m/02crs_,candidate_agrees_with_original_order
-GT136,Student Loan Fund,topic,/g/121bk8gc,unique_candidate,True,/g/121bk8gc,candidate_agrees_with_original_order
-GT137,Affordable Housing 2,topic,,needs_review,True,/m/09jvc1,original_order_only_unverified
-GT138,Affordable Housing 1,topic,,needs_review,True,/g/11bbmr3x8s,original_order_only_unverified
-GT139,Recession,topic,/m/06bmj,unique_candidate,True,/m/06bmj,candidate_agrees_with_original_order
-GT140,Gingival recession,topic,/m/0dr8s9,unique_candidate,True,/m/0dr8s9,candidate_agrees_with_original_order
-GT141,Coronavirus recession,topic,/g/11j5frgy02,unique_candidate,True,/g/11j5frgy02,candidate_agrees_with_original_order
-GT142,Global recession,topic,/m/04_1hv3,unique_candidate,True,/m/04_1hv3,candidate_agrees_with_original_order
-GT143,Stock market crash,topic,/m/0gz_4,unique_candidate,True,/m/0gz_4,candidate_agrees_with_original_order
-GT144,Force,topic,,needs_review,True,/m/02yc2,original_order_only_unverified
-GT145,Strength training,topic,/m/04lbbc,unique_candidate,True,/m/04lbbc,candidate_agrees_with_original_order
-GT146,Bankruptcy.1,topic,,needs_review,True,/m/01hhz,original_order_only_unverified
-GT147,Online banking,topic,/m/0352k1,unique_candidate,True,/m/0352k1,candidate_agrees_with_original_order
-GT148,Personal bankruptcy,topic,/m/01vjsq,unique_candidate,True,/m/01vjsq,candidate_agrees_with_original_order
-GT149,"Chapter 7, Title 11, United States Code",topic,/m/0h1dr,unique_candidate,True,/m/0h1dr,candidate_agrees_with_original_order
-GT150,Bankruptcy proceedings,topic,/g/1229dkk4,unique_candidate,True,/g/1229dkk4,candidate_agrees_with_original_order
-GT151,Export,topic,,request_failed,True,/m/01sr3q,original_order_only_unverified
-GT152,commercial building,topic,/g/121gd9s1,unique_candidate,True,/g/121gd9s1,candidate_agrees_with_original_order
-GT153,Baggage,topic,/m/03w7y7,unique_candidate,True,/m/03w7y7,candidate_agrees_with_original_order
-GT154,Hand luggage,topic,/m/07k55_3,unique_candidate,True,/m/07k55_3,candidate_agrees_with_original_order
-GT155,Bag tag,topic,/m/087xfl,unique_candidate,True,/m/087xfl,candidate_agrees_with_original_order
-GT156,Luggage carrier,topic,/m/03h0typ,unique_candidate,True,/m/03h0typ,candidate_agrees_with_original_order
-GT157,"Mergers, Acquisitions, and Other Restructuring Activities: An Integrated Approach to Process, Tools, Cases, and Solutions",topic,/g/1ydw76zpn,unique_candidate,True,/g/1ydw76zpn,candidate_agrees_with_original_order
-GT158,Foreclosure,topic,/m/02tp2m,unique_candidate,True,/m/02tp2m,candidate_agrees_with_original_order
-GT159,Deed in lieu of foreclosure,topic,/m/08l37x,unique_candidate,True,/m/08l37x,candidate_agrees_with_original_order
-GT160,Abandoned pets,topic,/m/076zpk1,unique_candidate,True,/m/076zpk1,candidate_agrees_with_original_order
-GT161,2010 United States foreclosure crisis,topic,/m/0dllzkg,unique_candidate,True,/m/0dllzkg,candidate_agrees_with_original_order
+feature_id,legacy_name,query_type,query_id,status,ann_column_match,original_order_mid,mapping_evidence,proposed_query_id,production_verified
+GT001,Events & Listings,category,569,unique_candidate,True,,category_candidate_not_historical,569,False
+GT002,Business Services,category,329,unique_candidate,True,,category_candidate_not_historical,329,False
+GT003,Entertainment Industry,category,612,unique_candidate,True,,category_candidate_not_historical,612,False
+GT004,Performing Arts,category,23,unique_candidate,True,,category_candidate_not_historical,23,False
+GT005,Recruitment & Staffing,category,330,unique_candidate,True,,category_candidate_not_historical,330,False
+GT006,Internet & Telecom,category,13,unique_candidate,True,,category_candidate_not_historical,13,False
+GT007,Autos & Vehicles,category,47,unique_candidate,True,,category_candidate_not_historical,47,False
+GT008,Office Supplies,category,95,unique_candidate,True,,category_candidate_not_historical,95,False
+GT009,Programming,category,31,unique_candidate,True,,category_candidate_not_historical,31,False
+GT010,Vehicle Brands,category,815,unique_candidate,True,,category_candidate_not_historical,815,False
+GT011,Bankruptcy,category,423,unique_candidate,True,,category_candidate_not_historical,423,False
+GT012,Finance,category,7,unique_candidate,True,,category_candidate_not_historical,7,False
+GT013,Vehicle Licensing & Registration,category,170,unique_candidate,True,,category_candidate_not_historical,170,False
+GT014,Credit & Lending,category,279,unique_candidate,True,,category_candidate_not_historical,279,False
+GT015,Insurance,category,38,unique_candidate,True,,category_candidate_not_historical,38,False
+GT016,Health Insurance,category,249,unique_candidate,True,,category_candidate_not_historical,249,False
+GT017,Commercial Lending,category,1160,unique_candidate,True,,category_candidate_not_historical,1160,False
+GT018,Real Estate,category,29,unique_candidate,True,,category_candidate_not_historical,29,False
+GT019,Food & Drink,category,71,unique_candidate,True,,category_candidate_not_historical,71,False
+GT020,College Financing,category,813,unique_candidate,True,,category_candidate_not_historical,813,False
+GT021,Legal Services,category,969,unique_candidate,True,,category_candidate_not_historical,969,False
+GT022,Restaurants,category,276,unique_candidate,True,,category_candidate_not_historical,276,False
+GT023,Home Financing,category,466,unique_candidate,True,,category_candidate_not_historical,466,False
+GT024,Architecture,category,477,unique_candidate,True,,category_candidate_not_historical,477,False
+GT025,Doctors' Offices,category,634,unique_candidate,True,,category_candidate_not_historical,634,False
+GT026,Auto Financing,category,468,unique_candidate,True,,category_candidate_not_historical,468,False
+GT027,Advertising & Marketing,category,25,unique_candidate,True,,category_candidate_not_historical,25,False
+GT028,Hospitals & Treatment Centers,category,250,unique_candidate,True,,category_candidate_not_historical,250,False
+GT029,Agriculture & Forestry,category,46,unique_candidate,True,,category_candidate_not_historical,46,False
+GT030,Veterinarians,category,380,unique_candidate,True,,category_candidate_not_historical,380,False
+GT031,Emergency Services,category,168,unique_candidate,True,,category_candidate_not_historical,168,False
+GT032,Forestry,category,750,unique_candidate,True,,category_candidate_not_historical,750,False
+GT033,Mental Health,category,437,unique_candidate,True,,category_candidate_not_historical,437,False
+GT034,Aquaculture,category,747,unique_candidate,True,,category_candidate_not_historical,747,False
+GT035,Travel Agencies & Services,category,1010,unique_candidate,True,,category_candidate_not_historical,1010,False
+GT036,Home & Garden,category,11,unique_candidate,True,,category_candidate_not_historical,11,False
+GT037,Grocery & Food Retailers,category,121,unique_candidate,True,,category_candidate_not_historical,121,False
+GT038,Fire & Security Services,category,726,unique_candidate,True,,category_candidate_not_historical,726,False
+GT039,Tobacco Products,category,123,unique_candidate,True,,category_candidate_not_historical,123,False
+GT040,Government,category,76,unique_candidate,True,,category_candidate_not_historical,76,False
+GT041,Real Estate Agencies,category,96,unique_candidate,True,,category_candidate_not_historical,96,False
+GT042,Footwear,category,697,unique_candidate,True,,category_candidate_not_historical,697,False
+GT043,Education,category,74,unique_candidate,True,,category_candidate_not_historical,74,False
+GT044,Shopping,category,18,unique_candidate,True,,category_candidate_not_historical,18,False
+GT045,Medical Facilities & Services,category,256,unique_candidate,True,,category_candidate_not_historical,256,False
+GT046,Travel,category,67,unique_candidate,True,,category_candidate_not_historical,67,False
+GT047,Printing & Publishing,category,1176,unique_candidate,True,,category_candidate_not_historical,1176,False
+GT048,Social Services,category,508,unique_candidate,True,,category_candidate_not_historical,508,False
+GT049,Hotels & Accommodations,category,179,unique_candidate,True,,category_candidate_not_historical,179,False
+GT050,Fuel Economy & Gas Prices,category,1268,unique_candidate,True,,category_candidate_not_historical,1268,False
+GT051,Computers & Electronics,category,5,unique_candidate,True,,category_candidate_not_historical,5,False
+GT052,Chemicals Industry,category,288,unique_candidate,True,,category_candidate_not_historical,288,False
+GT053,Sports,category,20,unique_candidate,True,,category_candidate_not_historical,20,False
+GT054,Apparel,category,68,unique_candidate,True,,category_candidate_not_historical,68,False
+GT055,Pharmacy,category,248,unique_candidate,True,,category_candidate_not_historical,248,False
+GT056,Professional & Trade Associations,category,1199,unique_candidate,True,,category_candidate_not_historical,1199,False
+GT057,Consumer Electronics,category,78,unique_candidate,True,,category_candidate_not_historical,78,False
+GT058,Computer Hardware,category,30,unique_candidate,True,,category_candidate_not_historical,30,False
+GT059,Luxury Goods,category,696,unique_candidate,True,,category_candidate_not_historical,696,False
+GT060,Industrial Materials & Equipment,category,287,unique_candidate,True,,category_candidate_not_historical,287,False
+GT061,Unwanted Body & Facial Hair Remova,category,144,unique_candidate,True,,category_candidate_not_historical,144,False
+GT062,Agricultural Equipment,category,748,unique_candidate,True,,category_candidate_not_historical,748,False
+GT063,Boats & Watercraft,category,1140,unique_candidate,True,,category_candidate_not_historical,1140,False
+GT064,Alcoholic Beverages,category,277,unique_candidate,True,,category_candidate_not_historical,277,False
+GT065,Construction & Maintenance,category,48,unique_candidate,True,,category_candidate_not_historical,48,False
+GT066,Retail Trade,category,841,unique_candidate,True,,category_candidate_not_historical,841,False
+GT067,Building Materials & Supplies,category,650,unique_candidate,True,,category_candidate_not_historical,650,False
+GT068,Pharmaceuticals & Biotech,category,255,unique_candidate,True,,category_candidate_not_historical,255,False
+GT069,Freight & Trucking,category,289,unique_candidate,True,,category_candidate_not_historical,289,False
+GT070,Civil Engineering,category,651,unique_candidate,True,,category_candidate_not_historical,651,False
+GT071,Transportation & Logistics,category,50,unique_candidate,True,,category_candidate_not_historical,50,False
+GT072,Maritime Transport,category,665,unique_candidate,True,,category_candidate_not_historical,665,False
+GT073,Construction Consulting & Contract,category,652,unique_candidate,True,,category_candidate_not_historical,652,False
+GT074,Distribution & Logistics,category,664,unique_candidate,True,,category_candidate_not_historical,664,False
+GT075,Aviation,category,662,unique_candidate,True,,category_candidate_not_historical,662,False
+GT076,Home Improvement,category,158,unique_candidate,True,,category_candidate_not_historical,158,False
+GT077,Jobs,category,60,unique_candidate,True,,category_candidate_not_historical,60,False
+GT078,Import & Export,category,354,unique_candidate,True,,category_candidate_not_historical,354,False
+GT079,Entertainment Media,category,1143,unique_candidate,True,,category_candidate_not_historical,1143,False
+GT080,Developer Jobs,category,802,unique_candidate,True,,category_candidate_not_historical,802,False
+GT081,Rail Transport,category,666,unique_candidate,True,,category_candidate_not_historical,666,False
+GT082,Gifts & Special Event Items,category,70,unique_candidate,True,,category_candidate_not_historical,70,False
+GT083,Food Production,category,621,unique_candidate,True,,category_candidate_not_historical,621,False
+GT084,Mail & Package Delivery,category,1150,unique_candidate,True,,category_candidate_not_historical,1150,False
+GT085,Home Appliances,category,271,unique_candidate,True,,category_candidate_not_historical,271,False
+GT086,Home Furnishings,category,270,unique_candidate,True,,category_candidate_not_historical,270,False
+GT087,Birthday,topic,/m/01kcnl,unique_candidate,True,/m/01kcnl,candidate_agrees_with_original_order,/m/01kcnl,False
+GT088,Birthday card,topic,/g/11f15dfhh7,unique_candidate,True,/g/11f15dfhh7,candidate_agrees_with_original_order,/g/11f15dfhh7,False
+GT089,Employment agency,topic,/m/0d3fyv,unique_candidate,True,/m/0d3fyv,candidate_agrees_with_original_order,/m/0d3fyv,False
+GT090,Unemployment benefits,topic,/m/0218w7,unique_candidate,True,/m/0218w7,candidate_agrees_with_original_order,/m/0218w7,False
+GT091,Unemployment benefits in Texas,topic,/g/11jg4ldpyf,unique_candidate,True,/g/11jg4ldpyf,candidate_agrees_with_original_order,/g/11jg4ldpyf,False
+GT092,Unemployment benefits in France,topic,/m/0jt7xwz,unique_candidate,True,/m/0jt7xwz,candidate_agrees_with_original_order,/m/0jt7xwz,False
+GT093,"A World Without Work: Technology, Automation, and How We Should Respond",topic,/g/11fl1rz2wz,unique_candidate,True,/g/11fl1rz2wz,candidate_agrees_with_original_order,/g/11fl1rz2wz,False
+GT094,Recruitment,topic,/m/03nw7w,unique_candidate,True,/m/03nw7w,candidate_agrees_with_original_order,/m/03nw7w,False
+GT095,Military recruitment,topic,/m/08tqx8,unique_candidate,True,/m/08tqx8,candidate_agrees_with_original_order,/m/08tqx8,False
+GT096,Recruitment advertising,topic,/g/121k2p3x,unique_candidate,True,/g/121k2p3x,candidate_agrees_with_original_order,/g/121k2p3x,False
+GT097,Civil service entrance examination,topic,/m/02p18sk,unique_candidate,True,/m/02p18sk,candidate_agrees_with_original_order,/m/02p18sk,False
+GT098,Investment,topic,,request_failed,True,/m/0g_fl,original_order_only_unverified,/m/0g_fl,False
+GT099,investment,topic,,request_failed,True,/g/11b63943yt,original_order_only_unverified,/g/11b63943yt,False
+GT100,Return on investment,topic,/m/0h3p28z,unique_candidate,True,/m/0h3p28z,candidate_agrees_with_original_order,/m/0h3p28z,False
+GT101,Investment fund,topic,/m/08nwn8,unique_candidate,True,/m/08nwn8,candidate_agrees_with_original_order,/m/08nwn8,False
+GT102,Job interview,topic,/m/05y7_j,unique_candidate,True,/m/05y7_j,candidate_agrees_with_original_order,/m/05y7_j,False
+GT103,economic crisis,topic,/g/1211cg58,unique_candidate,True,/g/1211cg58,candidate_agrees_with_original_order,/g/1211cg58,False
+GT104,Unemployment,topic,/m/07s_c,unique_candidate,True,/m/07s_c,candidate_agrees_with_original_order,/m/07s_c,False
+GT105,Unemployment insurance in Japan,topic,/m/0k0pxrc,unique_candidate,True,/m/0k0pxrc,candidate_agrees_with_original_order,/m/0k0pxrc,False
+GT106,Natural rate of unemployment,topic,/m/02p2c9s,unique_candidate,True,/m/02p2c9s,candidate_agrees_with_original_order,/m/02p2c9s,False
+GT107,Financial crisis,topic,/m/088p1q,unique_candidate,True,/m/088p1q,candidate_agrees_with_original_order,/m/088p1q,False
+GT108,Financial crisis of 2007–2008,topic,,needs_review,True,/m/05c4t6r,original_order_only_unverified,/m/05c4t6r,False
+GT109,1997 Asian financial crisis,topic,/m/01mxnf,unique_candidate,True,/m/01mxnf,candidate_agrees_with_original_order,/m/01mxnf,False
+GT110,Government debt,topic,/m/033gpp,unique_candidate,True,/m/033gpp,candidate_agrees_with_original_order,/m/033gpp,False
+GT111,National debt of the United States,topic,/m/01vnp9,unique_candidate,True,/m/01vnp9,candidate_agrees_with_original_order,/m/01vnp9,False
+GT112,Bureau of the Fiscal Service,topic,/g/11y3xss02q,unique_candidate,True,/g/1tdp5qx8,original_order_only_unverified,/g/1tdp5qx8,False
+GT113,Office Space,topic,,needs_review,True,/g/11b6c41qzv,original_order_only_unverified,/g/11b6c41qzv,False
+GT114,Job Search,topic,,needs_review,True,/g/1tj2fh73,original_order_only_unverified,/g/1tj2fh73,False
+GT115,Job,topic,,needs_review,True,/m/04115t2,original_order_only_unverified,/m/04115t2,False
+GT116,Temporary Solutions,topic,/g/11b5ypr_nn,unique_candidate,True,/g/11b5ypr_nn,candidate_agrees_with_original_order,/g/11b5ypr_nn,False
+GT117,United States housing bubble,topic,,needs_review,True,/m/0666d1,original_order_only_unverified,/m/0666d1,False
+GT118,Housing in Israel,topic,/m/09v3khf,unique_candidate,True,/m/09v3khf,candidate_agrees_with_original_order,/m/09v3khf,False
+GT119,Capital Returns: Investing Through the Capital Cycle: A Money Manager’s Reports 2002-15,topic,,needs_review,True,/g/11bwpqw8vr,original_order_only_unverified,/g/11bwpqw8vr,False
+GT120,The Poor Had No Lawyers: Who Owns Scotland and How They Got it,topic,,needs_review,True,/g/12bmrxgtx,original_order_only_unverified,/g/12bmrxgtx,False
+GT121,House price index,topic,/m/0gn3x3,unique_candidate,True,/m/0gn3x3,candidate_agrees_with_original_order,/m/0gn3x3,False
+GT122,Case–Shiller index,topic,/m/03gsy96,unique_candidate,True,/m/03gsy96,candidate_agrees_with_original_order,/m/03gsy96,False
+GT123,Mortgage loan,topic,/m/0273t5w,unique_candidate,True,/m/0273t5w,candidate_agrees_with_original_order,/m/0273t5w,False
+GT124,Mortgage law,topic,/m/01m123,unique_candidate,True,/m/01m123,candidate_agrees_with_original_order,/m/01m123,False
+GT125,Mortgage calculator,topic,/m/0dfm1w,unique_candidate,True,/m/0dfm1w,candidate_agrees_with_original_order,/m/0dfm1w,False
+GT126,Fixed-rate mortgage,topic,/m/025tgfr,unique_candidate,True,/m/025tgfr,candidate_agrees_with_original_order,/m/025tgfr,False
+GT127,Crisis 1,topic,,needs_review,True,/m/02gyy_,original_order_only_unverified,/m/02gyy_,False
+GT128,Crisis 2,topic,,needs_review,True,/g/11c1wj020w,original_order_only_unverified,/g/11c1wj020w,False
+GT129,Crisis hotline,topic,/m/03rfz7,unique_candidate,True,/m/03rfz7,candidate_agrees_with_original_order,/m/03rfz7,False
+GT130,Loan,topic,/m/01dnzs,unique_candidate,True,/m/01dnzs,candidate_agrees_with_original_order,/m/01dnzs,False
+GT131,loan,topic,,needs_review,True,/g/11h1sqgm4,original_order_only_unverified,/g/11h1sqgm4,False
+GT132,Loanword,topic,/m/0g8n5,unique_candidate,True,/m/0g8n5,candidate_agrees_with_original_order,/m/0g8n5,False
+GT133,Interest,topic,,needs_review,True,/m/012qn2,original_order_only_unverified,/m/012qn2,False
+GT134,Interest rate,topic,/m/04n7dpf,unique_candidate,True,/m/04n7dpf,candidate_agrees_with_original_order,/m/04n7dpf,False
+GT135,Student loan,topic,/m/02crs_,unique_candidate,True,/m/02crs_,candidate_agrees_with_original_order,/m/02crs_,False
+GT136,Student Loan Fund,topic,/g/121bk8gc,unique_candidate,True,/g/121bk8gc,candidate_agrees_with_original_order,/g/121bk8gc,False
+GT137,Affordable Housing 2,topic,,needs_review,True,/m/09jvc1,original_order_only_unverified,/m/09jvc1,False
+GT138,Affordable Housing 1,topic,,needs_review,True,/g/11bbmr3x8s,original_order_only_unverified,/g/11bbmr3x8s,False
+GT139,Recession,topic,/m/06bmj,unique_candidate,True,/m/06bmj,candidate_agrees_with_original_order,/m/06bmj,False
+GT140,Gingival recession,topic,/m/0dr8s9,unique_candidate,True,/m/0dr8s9,candidate_agrees_with_original_order,/m/0dr8s9,False
+GT141,Coronavirus recession,topic,/g/11j5frgy02,unique_candidate,True,/g/11j5frgy02,candidate_agrees_with_original_order,/g/11j5frgy02,False
+GT142,Global recession,topic,/m/04_1hv3,unique_candidate,True,/m/04_1hv3,candidate_agrees_with_original_order,/m/04_1hv3,False
+GT143,Stock market crash,topic,/m/0gz_4,unique_candidate,True,/m/0gz_4,candidate_agrees_with_original_order,/m/0gz_4,False
+GT144,Force,topic,,needs_review,True,/m/02yc2,original_order_only_unverified,/m/02yc2,False
+GT145,Strength training,topic,/m/04lbbc,unique_candidate,True,/m/04lbbc,candidate_agrees_with_original_order,/m/04lbbc,False
+GT146,Bankruptcy.1,topic,,needs_review,True,/m/01hhz,original_order_only_unverified,/m/01hhz,False
+GT147,Online banking,topic,/m/0352k1,unique_candidate,True,/m/0352k1,candidate_agrees_with_original_order,/m/0352k1,False
+GT148,Personal bankruptcy,topic,/m/01vjsq,unique_candidate,True,/m/01vjsq,candidate_agrees_with_original_order,/m/01vjsq,False
+GT149,"Chapter 7, Title 11, United States Code",topic,/m/0h1dr,unique_candidate,True,/m/0h1dr,candidate_agrees_with_original_order,/m/0h1dr,False
+GT150,Bankruptcy proceedings,topic,/g/1229dkk4,unique_candidate,True,/g/1229dkk4,candidate_agrees_with_original_order,/g/1229dkk4,False
+GT151,Export,topic,,request_failed,True,/m/01sr3q,original_order_only_unverified,/m/01sr3q,False
+GT152,commercial building,topic,/g/121gd9s1,unique_candidate,True,/g/121gd9s1,candidate_agrees_with_original_order,/g/121gd9s1,False
+GT153,Baggage,topic,/m/03w7y7,unique_candidate,True,/m/03w7y7,candidate_agrees_with_original_order,/m/03w7y7,False
+GT154,Hand luggage,topic,/m/07k55_3,unique_candidate,True,/m/07k55_3,candidate_agrees_with_original_order,/m/07k55_3,False
+GT155,Bag tag,topic,/m/087xfl,unique_candidate,True,/m/087xfl,candidate_agrees_with_original_order,/m/087xfl,False
+GT156,Luggage carrier,topic,/m/03h0typ,unique_candidate,True,/m/03h0typ,candidate_agrees_with_original_order,/m/03h0typ,False
+GT157,"Mergers, Acquisitions, and Other Restructuring Activities: An Integrated Approach to Process, Tools, Cases, and Solutions",topic,/g/1ydw76zpn,unique_candidate,True,/g/1ydw76zpn,candidate_agrees_with_original_order,/g/1ydw76zpn,False
+GT158,Foreclosure,topic,/m/02tp2m,unique_candidate,True,/m/02tp2m,candidate_agrees_with_original_order,/m/02tp2m,False
+GT159,Deed in lieu of foreclosure,topic,/m/08l37x,unique_candidate,True,/m/08l37x,candidate_agrees_with_original_order,/m/08l37x,False
+GT160,Abandoned pets,topic,/m/076zpk1,unique_candidate,True,/m/076zpk1,candidate_agrees_with_original_order,/m/076zpk1,False
+GT161,2010 United States foreclosure crisis,topic,/m/0dllzkg,unique_candidate,True,/m/0dllzkg,candidate_agrees_with_original_order,/m/0dllzkg,False
