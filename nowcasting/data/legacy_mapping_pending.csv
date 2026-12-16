@@ -1,0 +1,20 @@
+feature_id,legacy_name,query_type,query_id,status,ann_column_match,original_order_mid,mapping_evidence,proposed_query_id,production_verified
+GT098,Investment,topic,,request_failed,True,/m/0g_fl,original_order_only_unverified,/m/0g_fl,False
+GT099,investment,topic,,request_failed,True,/g/11b63943yt,original_order_only_unverified,/g/11b63943yt,False
+GT108,Financial crisis of 2007–2008,topic,,needs_review,True,/m/05c4t6r,original_order_only_unverified,/m/05c4t6r,False
+GT112,Bureau of the Fiscal Service,topic,/g/11y3xss02q,unique_candidate,True,/g/1tdp5qx8,original_order_only_unverified,/g/1tdp5qx8,False
+GT113,Office Space,topic,,needs_review,True,/g/11b6c41qzv,original_order_only_unverified,/g/11b6c41qzv,False
+GT114,Job Search,topic,,needs_review,True,/g/1tj2fh73,original_order_only_unverified,/g/1tj2fh73,False
+GT115,Job,topic,,needs_review,True,/m/04115t2,original_order_only_unverified,/m/04115t2,False
+GT117,United States housing bubble,topic,,needs_review,True,/m/0666d1,original_order_only_unverified,/m/0666d1,False
+GT119,Capital Returns: Investing Through the Capital Cycle: A Money Manager’s Reports 2002-15,topic,,needs_review,True,/g/11bwpqw8vr,original_order_only_unverified,/g/11bwpqw8vr,False
+GT120,The Poor Had No Lawyers: Who Owns Scotland and How They Got it,topic,,needs_review,True,/g/12bmrxgtx,original_order_only_unverified,/g/12bmrxgtx,False
+GT127,Crisis 1,topic,,needs_review,True,/m/02gyy_,original_order_only_unverified,/m/02gyy_,False
+GT128,Crisis 2,topic,,needs_review,True,/g/11c1wj020w,original_order_only_unverified,/g/11c1wj020w,False
+GT131,loan,topic,,needs_review,True,/g/11h1sqgm4,original_order_only_unverified,/g/11h1sqgm4,False
+GT133,Interest,topic,,needs_review,True,/m/012qn2,original_order_only_unverified,/m/012qn2,False
+GT137,Affordable Housing 2,topic,,needs_review,True,/m/09jvc1,original_order_only_unverified,/m/09jvc1,False
+GT138,Affordable Housing 1,topic,,needs_review,True,/g/11bbmr3x8s,original_order_only_unverified,/g/11bbmr3x8s,False
+GT144,Force,topic,,needs_review,True,/m/02yc2,original_order_only_unverified,/m/02yc2,False
+GT146,Bankruptcy.1,topic,,needs_review,True,/m/01hhz,original_order_only_unverified,/m/01hhz,False
+GT151,Export,topic,,request_failed,True,/m/01sr3q,original_order_only_unverified,/m/01sr3q,False
