@@ -1,4 +1,5 @@
 date,/m/03rfz7,isPartial
+2021-12-19,0,False
 2021-12-26,0,False
 2022-01-02,0,False
 2022-01-09,0,False
@@ -123,7 +124,7 @@ date,/m/03rfz7,isPartial
 2024-04-21,0,False
 2024-04-28,0,False
 2024-05-05,0,False
-2024-05-12,0,False
+2024-05-12,100,False
 2024-05-19,0,False
 2024-05-26,0,False
 2024-06-02,0,False
@@ -178,7 +179,7 @@ date,/m/03rfz7,isPartial
 2025-05-11,0,False
 2025-05-18,0,False
 2025-05-25,0,False
-2025-06-01,100,False
+2025-06-01,0,False
 2025-06-08,0,False
 2025-06-15,0,False
 2025-06-22,0,False
@@ -223,7 +224,7 @@ date,/m/03rfz7,isPartial
 2026-03-22,0,False
 2026-03-29,0,False
 2026-04-05,0,False
-2026-04-12,0,False
+2026-04-12,83,False
 2026-04-19,0,False
 2026-04-26,0,False
 2026-05-03,0,False
@@ -257,4 +258,5 @@ date,/m/03rfz7,isPartial
 2026-11-15,0,False
 2026-11-22,0,False
 2026-11-29,0,False
-2026-12-06,0,True
+2026-12-06,0,False
+2026-12-13,0,True

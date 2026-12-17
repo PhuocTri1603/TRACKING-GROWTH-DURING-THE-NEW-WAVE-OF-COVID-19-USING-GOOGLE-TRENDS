@@ -1,0 +1,15 @@
+{
+  "params": {
+    "geo": "HK",
+    "kw_list": [
+      "/m/02crs_"
+    ],
+    "cat": 0,
+    "gprop": ""
+  },
+  "retrieved_at": "2026-12-16T09:37:13+00:00",
+  "status": "success",
+  "normalization": "singleton_snapshot",
+  "source": "nowcasting/data/legacy_raw/HK/weekly/topic/m_02crs_/20261216T093713Z.csv",
+  "mapping_evidence": "candidate_agrees_with_original_order"
+}

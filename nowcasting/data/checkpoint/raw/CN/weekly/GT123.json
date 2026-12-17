@@ -1,1 +1,15 @@
-{"params": {"kw_list": ["/m/0273t5w"], "cat": 0, "geo": "CN", "timeframe": "2022-01-01 2026-12-10", "gprop": ""}, "status": "unique_candidate", "retrieved_at": "2026-12-11T00:15:37.166462+00:00"}
+{
+  "params": {
+    "geo": "CN",
+    "kw_list": [
+      "/m/0273t5w"
+    ],
+    "cat": 0,
+    "gprop": ""
+  },
+  "retrieved_at": "2026-12-16T09:45:26+00:00",
+  "status": "success",
+  "normalization": "singleton_snapshot",
+  "source": "nowcasting/data/legacy_raw/CN/weekly/topic/m_0273t5w/20261216T094526Z.csv",
+  "mapping_evidence": "candidate_agrees_with_original_order"
+}

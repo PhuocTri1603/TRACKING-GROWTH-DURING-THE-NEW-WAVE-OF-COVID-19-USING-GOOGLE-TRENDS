@@ -1,0 +1,15 @@
+{
+  "params": {
+    "geo": "CN",
+    "kw_list": [
+      "/m/04_1hv3"
+    ],
+    "cat": 0,
+    "gprop": ""
+  },
+  "retrieved_at": "2026-12-16T09:45:26+00:00",
+  "status": "success",
+  "normalization": "singleton_snapshot",
+  "source": "nowcasting/data/legacy_raw/CN/weekly/topic/m_04_1hv3/20261216T094526Z.csv",
+  "mapping_evidence": "candidate_agrees_with_original_order"
+}

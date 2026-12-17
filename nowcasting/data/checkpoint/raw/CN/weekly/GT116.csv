@@ -1,4 +1,5 @@
 date,/g/11b5ypr_nn,isPartial
+2021-12-19,0,False
 2021-12-26,0,False
 2022-01-02,0,False
 2022-01-09,0,False
@@ -48,7 +49,7 @@ date,/g/11b5ypr_nn,isPartial
 2022-11-13,0,False
 2022-11-20,0,False
 2022-11-27,0,False
-2022-12-04,0,False
+2022-12-04,100,False
 2022-12-11,0,False
 2022-12-18,0,False
 2022-12-25,0,False
@@ -136,7 +137,7 @@ date,/g/11b5ypr_nn,isPartial
 2024-07-21,0,False
 2024-07-28,0,False
 2024-08-04,0,False
-2024-08-11,0,False
+2024-08-11,78,False
 2024-08-18,0,False
 2024-08-25,0,False
 2024-09-01,0,False
@@ -168,7 +169,7 @@ date,/g/11b5ypr_nn,isPartial
 2025-03-02,0,False
 2025-03-09,0,False
 2025-03-16,0,False
-2025-03-23,100,False
+2025-03-23,0,False
 2025-03-30,0,False
 2025-04-06,0,False
 2025-04-13,0,False
@@ -227,7 +228,7 @@ date,/g/11b5ypr_nn,isPartial
 2026-04-19,0,False
 2026-04-26,0,False
 2026-05-03,0,False
-2026-05-10,0,False
+2026-05-10,57,False
 2026-05-17,0,False
 2026-05-24,0,False
 2026-05-31,0,False
@@ -257,4 +258,5 @@ date,/g/11b5ypr_nn,isPartial
 2026-11-15,0,False
 2026-11-22,0,False
 2026-11-29,0,False
-2026-12-06,0,True
+2026-12-06,0,False
+2026-12-13,0,True

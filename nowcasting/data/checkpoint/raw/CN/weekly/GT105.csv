@@ -1,4 +1,5 @@
 date,/m/0k0pxrc,isPartial
+2021-12-19,0,False
 2021-12-26,0,False
 2022-01-02,0,False
 2022-01-09,0,False
@@ -53,7 +54,7 @@ date,/m/0k0pxrc,isPartial
 2022-12-18,0,False
 2022-12-25,0,False
 2023-01-01,0,False
-2023-01-08,100,False
+2023-01-08,0,False
 2023-01-15,0,False
 2023-01-22,0,False
 2023-01-29,0,False
@@ -91,7 +92,7 @@ date,/m/0k0pxrc,isPartial
 2023-09-10,0,False
 2023-09-17,0,False
 2023-09-24,0,False
-2023-10-01,0,False
+2023-10-01,100,False
 2023-10-08,0,False
 2023-10-15,0,False
 2023-10-22,0,False
@@ -102,7 +103,7 @@ date,/m/0k0pxrc,isPartial
 2023-11-26,0,False
 2023-12-03,0,False
 2023-12-10,0,False
-2023-12-17,0,False
+2023-12-17,64,False
 2023-12-24,0,False
 2023-12-31,0,False
 2024-01-07,0,False
@@ -191,7 +192,7 @@ date,/m/0k0pxrc,isPartial
 2025-08-10,0,False
 2025-08-17,0,False
 2025-08-24,0,False
-2025-08-31,0,False
+2025-08-31,94,False
 2025-09-07,0,False
 2025-09-14,0,False
 2025-09-21,0,False
@@ -234,7 +235,7 @@ date,/m/0k0pxrc,isPartial
 2026-06-07,0,False
 2026-06-14,0,False
 2026-06-21,0,False
-2026-06-28,0,False
+2026-06-28,58,False
 2026-07-05,0,False
 2026-07-12,0,False
 2026-07-19,0,False
@@ -257,4 +258,5 @@ date,/m/0k0pxrc,isPartial
 2026-11-15,0,False
 2026-11-22,0,False
 2026-11-29,0,False
-2026-12-06,0,True
+2026-12-06,0,False
+2026-12-13,0,True

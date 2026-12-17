@@ -1,4 +1,5 @@
 date,/g/121bk8gc,isPartial
+2021-12-19,0,False
 2021-12-26,0,False
 2022-01-02,0,False
 2022-01-09,0,False
@@ -101,7 +102,7 @@ date,/g/121bk8gc,isPartial
 2023-11-19,0,False
 2023-11-26,0,False
 2023-12-03,0,False
-2023-12-10,77,False
+2023-12-10,0,False
 2023-12-17,0,False
 2023-12-24,0,False
 2023-12-31,0,False
@@ -182,13 +183,13 @@ date,/g/121bk8gc,isPartial
 2025-06-08,0,False
 2025-06-15,0,False
 2025-06-22,0,False
-2025-06-29,100,False
+2025-06-29,0,False
 2025-07-06,0,False
 2025-07-13,0,False
 2025-07-20,0,False
 2025-07-27,0,False
 2025-08-03,0,False
-2025-08-10,0,False
+2025-08-10,91,False
 2025-08-17,0,False
 2025-08-24,0,False
 2025-08-31,0,False
@@ -225,7 +226,7 @@ date,/g/121bk8gc,isPartial
 2026-04-05,0,False
 2026-04-12,0,False
 2026-04-19,0,False
-2026-04-26,0,False
+2026-04-26,100,False
 2026-05-03,0,False
 2026-05-10,0,False
 2026-05-17,0,False
@@ -256,5 +257,6 @@ date,/g/121bk8gc,isPartial
 2026-11-08,0,False
 2026-11-15,0,False
 2026-11-22,0,False
-2026-11-29,9,False
-2026-12-06,0,True
+2026-11-29,7,False
+2026-12-06,6,False
+2026-12-13,0,True
