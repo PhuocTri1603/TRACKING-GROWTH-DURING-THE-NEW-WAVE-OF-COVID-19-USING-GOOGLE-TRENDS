@@ -1,5 +1,8 @@
 name: Nowcasting Rolling Country Update
 on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/nowcasting-trends-all.yml']
   workflow_dispatch:
     inputs:
       weekday:
@@ -27,8 +30,13 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install -r nowcasting/requirements.txt
-      - name: Preserve existing ANN inputs pending mapping verification
-        run: echo 'Raw collection is handled exclusively by Legacy Trends Raw Collection; existing ANN inputs retained.'
+      - name: Adapt legacy raw snapshots
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python nowcasting/pipeline/adapt_legacy_raw.py
+          git add -f nowcasting/data/checkpoint/raw nowcasting/data/legacy_adapter_report.csv
+          git diff --cached --quiet || (git commit -m "Adapt legacy Trends snapshots" && git pull --rebase origin main && git push origin HEAD:main)
       - name: Refresh GDP on Sunday
         if: success() && github.ref_name == 'main'
         env:
@@ -41,7 +49,7 @@ jobs:
             git diff --cached --quiet || (git commit -m "Refresh ADB GDP" && git pull --rebase origin main && git push origin HEAD:main)
           fi
       - name: Prepare panel
-        if: always()
+        if: success()
         run: |
           python nowcasting/collection/prepare_panel.py
           git add nowcasting/data/processed
