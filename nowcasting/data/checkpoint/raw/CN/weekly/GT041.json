@@ -7,9 +7,9 @@
     "cat": 96,
     "gprop": ""
   },
-  "retrieved_at": "2026-12-16T09:37:13+00:00",
+  "retrieved_at": "2026-12-17T11:48:12+00:00",
   "status": "success",
   "normalization": "singleton_snapshot",
-  "source": "nowcasting/data/legacy_raw/CN/weekly/category/96/20261216T093713Z.csv",
+  "source": "nowcasting/data/legacy_raw/CN/weekly/category/96/20261217T114812Z.csv",
   "mapping_evidence": "category_candidate_not_historical"
 }

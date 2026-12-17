@@ -1,1 +1,15 @@
-{"params": {"kw_list": [""], "cat": 569, "geo": "HK", "timeframe": "2022-01-01 2026-12-10", "gprop": ""}, "status": "unique_candidate", "retrieved_at": "2026-12-11T03:22:51.612419+00:00"}
+{
+  "params": {
+    "geo": "HK",
+    "kw_list": [
+      ""
+    ],
+    "cat": 569,
+    "gprop": ""
+  },
+  "retrieved_at": "2026-12-17T11:48:12+00:00",
+  "status": "success",
+  "normalization": "singleton_snapshot",
+  "source": "nowcasting/data/legacy_raw/HK/weekly/category/569/20261217T114812Z.csv",
+  "mapping_evidence": "category_candidate_not_historical"
+}

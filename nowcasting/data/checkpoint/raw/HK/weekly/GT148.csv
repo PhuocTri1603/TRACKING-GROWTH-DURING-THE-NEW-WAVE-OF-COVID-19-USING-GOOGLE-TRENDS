@@ -246,7 +246,7 @@ date,/m/01vjsq,isPartial
 2026-08-23,0,False
 2026-08-30,0,False
 2026-09-06,0,False
-2026-09-13,0,False
+2026-09-13,100,False
 2026-09-20,0,False
 2026-09-27,0,False
 2026-10-04,0,False
@@ -258,5 +258,5 @@ date,/m/01vjsq,isPartial
 2026-11-15,0,False
 2026-11-22,0,False
 2026-11-29,0,False
-2026-12-06,100,False
-2026-12-13,0,True
+2026-12-06,12,False
+2026-12-13,16,True

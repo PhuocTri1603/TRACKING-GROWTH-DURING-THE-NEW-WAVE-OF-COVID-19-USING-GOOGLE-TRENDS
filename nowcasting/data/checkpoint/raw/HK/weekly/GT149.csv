@@ -13,7 +13,7 @@ date,/m/0h1dr,isPartial
 2022-03-06,0,False
 2022-03-13,0,False
 2022-03-20,0,False
-2022-03-27,60,False
+2022-03-27,0,False
 2022-04-03,0,False
 2022-04-10,0,False
 2022-04-17,0,False
@@ -131,7 +131,7 @@ date,/m/0h1dr,isPartial
 2024-06-09,0,False
 2024-06-16,0,False
 2024-06-23,0,False
-2024-06-30,83,False
+2024-06-30,0,False
 2024-07-07,0,False
 2024-07-14,0,False
 2024-07-21,0,False
@@ -245,7 +245,7 @@ date,/m/0h1dr,isPartial
 2026-08-16,0,False
 2026-08-23,0,False
 2026-08-30,0,False
-2026-09-06,100,False
+2026-09-06,0,False
 2026-09-13,0,False
 2026-09-20,0,False
 2026-09-27,0,False
@@ -258,5 +258,5 @@ date,/m/0h1dr,isPartial
 2026-11-15,0,False
 2026-11-22,0,False
 2026-11-29,0,False
-2026-12-06,7,False
+2026-12-06,100,False
 2026-12-13,0,True
