@@ -1,1 +1,15 @@
-{"params": {"kw_list": ["/g/11f15dfhh7"], "cat": 0, "geo": "TW", "timeframe": "2021-12-22 2026-12-15", "gprop": ""}, "status": "unique_candidate", "normalization": "single_request", "retrieved_at": "2026-12-15T20:25:35.332851+00:00"}
+{
+  "params": {
+    "geo": "TW",
+    "kw_list": [
+      "/g/11f15dfhh7"
+    ],
+    "cat": 0,
+    "gprop": ""
+  },
+  "retrieved_at": "2026-12-18T11:29:02+00:00",
+  "status": "success",
+  "normalization": "singleton_snapshot",
+  "source": "nowcasting/data/legacy_raw/TW/weekly/topic/g_11f15dfhh7/20261218T112902Z.csv",
+  "mapping_evidence": "candidate_agrees_with_original_order"
+}

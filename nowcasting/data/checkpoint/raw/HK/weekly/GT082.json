@@ -1,0 +1,15 @@
+{
+  "params": {
+    "geo": "HK",
+    "kw_list": [
+      ""
+    ],
+    "cat": 70,
+    "gprop": ""
+  },
+  "retrieved_at": "2026-12-18T11:29:02+00:00",
+  "status": "success",
+  "normalization": "singleton_snapshot",
+  "source": "nowcasting/data/legacy_raw/HK/weekly/category/70/20261218T112902Z.csv",
+  "mapping_evidence": "category_candidate_not_historical"
+}
