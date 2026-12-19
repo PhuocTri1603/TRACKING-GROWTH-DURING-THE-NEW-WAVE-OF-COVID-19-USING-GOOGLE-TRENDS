@@ -1,0 +1,15 @@
+{
+  "params": {
+    "geo": "TW",
+    "kw_list": [
+      "/m/01vjsq"
+    ],
+    "cat": 0,
+    "gprop": ""
+  },
+  "retrieved_at": "2026-12-19T10:54:28+00:00",
+  "status": "success",
+  "normalization": "singleton_snapshot",
+  "source": "nowcasting/data/legacy_raw/TW/weekly/topic/m_01vjsq/20261219T105428Z.csv",
+  "mapping_evidence": "candidate_agrees_with_original_order"
+}
