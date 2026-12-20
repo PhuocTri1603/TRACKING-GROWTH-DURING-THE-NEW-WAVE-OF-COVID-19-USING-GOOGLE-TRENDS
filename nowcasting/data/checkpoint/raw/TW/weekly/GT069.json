@@ -1,0 +1,15 @@
+{
+  "params": {
+    "geo": "TW",
+    "kw_list": [
+      ""
+    ],
+    "cat": 289,
+    "gprop": ""
+  },
+  "retrieved_at": "2026-12-20T10:57:12+00:00",
+  "status": "success",
+  "normalization": "singleton_snapshot",
+  "source": "nowcasting/data/legacy_raw/TW/weekly/category/289/20261220T105712Z.csv",
+  "mapping_evidence": "category_candidate_not_historical"
+}
