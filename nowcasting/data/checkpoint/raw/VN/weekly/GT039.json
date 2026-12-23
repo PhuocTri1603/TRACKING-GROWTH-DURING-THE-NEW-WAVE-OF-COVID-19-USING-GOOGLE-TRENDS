@@ -1,1 +1,15 @@
-{"params": {"kw_list": [""], "cat": 123, "geo": "VN", "timeframe": "2022-01-01 2026-12-10", "gprop": ""}, "status": "unique_candidate", "retrieved_at": "2026-12-10T09:55:26.377662+00:00"}
+{
+  "params": {
+    "geo": "VN",
+    "kw_list": [
+      ""
+    ],
+    "cat": 123,
+    "gprop": ""
+  },
+  "retrieved_at": "2026-12-23T12:30:27+00:00",
+  "status": "success",
+  "normalization": "singleton_snapshot",
+  "source": "nowcasting/data/legacy_raw/VN/weekly/category/123/20261223T123027Z.csv",
+  "mapping_evidence": "category_candidate_not_historical"
+}
