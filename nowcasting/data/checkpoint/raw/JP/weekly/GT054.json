@@ -1,0 +1,15 @@
+{
+  "params": {
+    "geo": "JP",
+    "kw_list": [
+      ""
+    ],
+    "cat": 68,
+    "gprop": ""
+  },
+  "retrieved_at": "2026-12-24T12:39:14+00:00",
+  "status": "success",
+  "normalization": "singleton_snapshot",
+  "source": "nowcasting/data/legacy_raw/JP/weekly/category/68/20261224T123914Z.csv",
+  "mapping_evidence": "category_candidate_not_historical"
+}

@@ -1,0 +1,15 @@
+{
+  "params": {
+    "geo": "KR",
+    "kw_list": [
+      "/m/04n7dpf"
+    ],
+    "cat": 0,
+    "gprop": ""
+  },
+  "retrieved_at": "2026-12-24T12:39:14+00:00",
+  "status": "success",
+  "normalization": "singleton_snapshot",
+  "source": "nowcasting/data/legacy_raw/KR/weekly/topic/m_04n7dpf/20261224T123914Z.csv",
+  "mapping_evidence": "candidate_agrees_with_original_order"
+}

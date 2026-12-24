@@ -1,0 +1,15 @@
+{
+  "params": {
+    "geo": "KR",
+    "kw_list": [
+      ""
+    ],
+    "cat": 612,
+    "gprop": ""
+  },
+  "retrieved_at": "2026-12-24T12:39:14+00:00",
+  "status": "success",
+  "normalization": "singleton_snapshot",
+  "source": "nowcasting/data/legacy_raw/KR/weekly/category/612/20261224T123914Z.csv",
+  "mapping_evidence": "category_candidate_not_historical"
+}

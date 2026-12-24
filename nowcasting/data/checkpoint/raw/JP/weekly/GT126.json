@@ -1,0 +1,15 @@
+{
+  "params": {
+    "geo": "JP",
+    "kw_list": [
+      "/m/025tgfr"
+    ],
+    "cat": 0,
+    "gprop": ""
+  },
+  "retrieved_at": "2026-12-24T12:39:14+00:00",
+  "status": "success",
+  "normalization": "singleton_snapshot",
+  "source": "nowcasting/data/legacy_raw/JP/weekly/topic/m_025tgfr/20261224T123914Z.csv",
+  "mapping_evidence": "candidate_agrees_with_original_order"
+}
