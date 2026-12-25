@@ -1,0 +1,15 @@
+{
+  "params": {
+    "geo": "MN",
+    "kw_list": [
+      "/m/04n7dpf"
+    ],
+    "cat": 0,
+    "gprop": ""
+  },
+  "retrieved_at": "2026-12-25T12:26:02+00:00",
+  "status": "success",
+  "normalization": "singleton_snapshot",
+  "source": "nowcasting/data/legacy_raw/MN/weekly/topic/m_04n7dpf/20261225T122602Z.csv",
+  "mapping_evidence": "candidate_agrees_with_original_order"
+}
