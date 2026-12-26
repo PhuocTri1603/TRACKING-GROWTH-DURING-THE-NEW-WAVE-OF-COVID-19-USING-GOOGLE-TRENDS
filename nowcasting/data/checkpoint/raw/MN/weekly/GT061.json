@@ -1,0 +1,15 @@
+{
+  "params": {
+    "geo": "MN",
+    "kw_list": [
+      ""
+    ],
+    "cat": 144,
+    "gprop": ""
+  },
+  "retrieved_at": "2026-12-26T11:48:24+00:00",
+  "status": "success",
+  "normalization": "singleton_snapshot",
+  "source": "nowcasting/data/legacy_raw/MN/weekly/category/144/20261226T114824Z.csv",
+  "mapping_evidence": "category_candidate_not_historical"
+}
