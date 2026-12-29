@@ -1,1 +1,15 @@
-{"params": {"kw_list": [""], "cat": 249, "geo": "AZ", "timeframe": "2020-01-01 2026-12-10", "gprop": ""}, "status": "unique_candidate", "retrieved_at": "2026-12-10T22:25:41.692490+00:00"}
+{
+  "params": {
+    "geo": "AZ",
+    "kw_list": [
+      ""
+    ],
+    "cat": 249,
+    "gprop": ""
+  },
+  "retrieved_at": "2026-12-29T13:45:18+00:00",
+  "status": "success",
+  "normalization": "singleton_snapshot",
+  "source": "nowcasting/data/legacy_raw/AZ/monthly/category/249/20261229T134518Z.csv",
+  "mapping_evidence": "category_candidate_not_historical"
+}
