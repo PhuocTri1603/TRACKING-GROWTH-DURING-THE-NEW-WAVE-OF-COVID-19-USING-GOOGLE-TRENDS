@@ -1,0 +1,15 @@
+{
+  "params": {
+    "geo": "KZ",
+    "kw_list": [
+      "/m/04n7dpf"
+    ],
+    "cat": 0,
+    "gprop": ""
+  },
+  "retrieved_at": "2027-01-02T12:27:29+00:00",
+  "status": "success",
+  "normalization": "singleton_snapshot",
+  "source": "nowcasting/data/legacy_raw/KZ/weekly/topic/m_04n7dpf/20270102T122729Z.csv",
+  "mapping_evidence": "candidate_agrees_with_original_order"
+}
